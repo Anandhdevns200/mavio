@@ -242,7 +242,7 @@ h3 { font-size: clamp(1.15rem, 2vw, 1.5rem); font-weight: 650; }
 .site-content { max-width: var(--content-width); }
 .site-content:has(router-outlet:last-child) + app-site-footer { visibility: hidden; }
 .site-header, .site-footer { padding-inline: max(1rem, calc((100% - var(--content-width)) / 2)); }
-.site-header { background: #091c28f2; backdrop-filter: blur(12px); }
+.site-header { background: #091c28; }
 .site-header nav { font-size: .9rem; font-weight: 500; }
 .site-header > app-brand-logo { order: 0; }
 .site-header nav { order: 1; }
@@ -282,12 +282,11 @@ input, select, textarea { background: var(--surface); }
 [data-theme="dark"] .brand-dot { color: var(--mint); }
 [data-theme="dark"] .quotation-print { print-color-adjust: economy; }
 
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .public-section { animation: enter-section linear both; animation-timeline: view(); animation-range: entry 0% entry 25%; }
-    @keyframes enter-section { from { transform: translateY(8px); } }
-  }
+.home-section {
+  content-visibility: auto;
+  contain-intrinsic-block-size: auto 25rem;
 }
+
 @media (max-width: 72rem) {
   .site-header .menu-toggle { display: inline-block; }
   .site-header nav { display: none; order: 3; width: 100%; }

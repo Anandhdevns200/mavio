@@ -1,8 +1,9 @@
 import { Routes } from '@angular/router';
+import { Home } from './features/home';
 import { products, services } from './features/solutions-data';
 
 export const routes: Routes = [
-  { path: '', title: 'Engineering Possibilities | MAVIO Infotech', loadComponent: () => import('./features/public').then(m => m.Home) },
+  { path: '', title: 'Engineering Possibilities | MAVIO Infotech', component: Home },
   { path: 'about', title: 'About | MAVIO Infotech', loadComponent: () => import('./features/public').then(m => m.About) },
   { path: 'services', title: 'Services | MAVIO Infotech', data: { catalog: 'services' }, loadComponent: () => import('./features/public').then(m => m.Catalog) },
   { path: 'products', title: 'Products | MAVIO Infotech', data: { catalog: 'products' }, loadComponent: () => import('./features/public').then(m => m.Catalog) },
