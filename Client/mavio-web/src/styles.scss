@@ -1,7 +1,7 @@
 :root {
   font-family: system-ui, sans-serif;
   color: #102541;
-  background: #f5f8fa;
+  background: #f4f7f8;
   line-height: 1.55;
 }
 
@@ -40,6 +40,61 @@ button[disabled] { opacity: .55; cursor: default; }
 .enquiries li { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; border-bottom: 1px solid #cedbe1; }
 .link-button { color: #006b66; background: transparent; padding-inline: 0; text-decoration: underline; }
 .preserve-lines { white-space: pre-wrap; overflow-wrap: anywhere; }
+.site-header { align-items: center; border-bottom: 1px solid #254658; }
+.site-header nav { align-items: center; gap: clamp(.7rem, 2vw, 1.45rem); }
+.site-header nav a, .brand { text-decoration: none; }
+.site-header nav a:hover, .site-footer a:hover { text-decoration: underline; }
+.brand { display: inline-flex; align-items: center; gap: .65rem; white-space: nowrap; }
+.site-footer { display: flex; flex-wrap: wrap; align-items: center; gap: 1.4rem; }
+.button, button { font-weight: 650; }
+.site-header .button, .hero .button:not(.button-outline) { background: #50e6cc; color: #082638; }
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, .95fr);
+  align-items: stretch;
+  overflow: hidden;
+  padding: 0;
+  isolation: isolate;
+}
+.hero-copy { align-self: center; padding: clamp(1.45rem, 5vw, 4.4rem); }
+.hero h1 { font-size: clamp(2.45rem, 5.5vw, 5rem); letter-spacing: -.055em; line-height: .99; }
+.hero p:not(.eyebrow) { max-width: 28rem; color: #d5e4ec; font-size: 1.1rem; }
+.hero .eyebrow { color: #74eed8; }
+.eyebrow { color: #006761; font-size: .75rem; font-weight: 750; letter-spacing: .095em; text-transform: uppercase; }
+.hero-image { display: block; width: 100%; height: 100%; min-height: 24rem; object-fit: cover; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: .65rem; margin-top: 1.5rem; }
+.button-outline { border: 1px solid #8ea4b3; background: transparent; }
+.stack-strip { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .8rem 1.3rem; padding: 1.15rem 0; border-bottom: 1px solid #cedbe1; }
+.stack-strip span { color: #476173; font-size: .9rem; }
+.public-section { padding-block: 1.6rem; }
+.public-section > h2, .insight-strip h2 { font-size: clamp(1.55rem, 3.1vw, 2.25rem); margin-block: 0 .55rem; letter-spacing: -.03em; }
+.feature-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.feature-grid > article { overflow: hidden; padding: 0; }
+.feature-image { display: block; width: 100%; height: auto; aspect-ratio: 2.4; object-fit: cover; }
+.feature-image-right { object-position: 80% 52%; }
+.feature-copy { padding: 1.25rem; }
+.feature-copy h3 { margin-block: 0 .5rem; font-size: 1.35rem; }
+.feature-copy a, .insight-grid a { font-weight: 650; }
+.insight-strip { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; padding: clamp(1.25rem, 4vw, 2.5rem); background: #dff3ee; border-radius: .8rem; }
+.insight-strip p { margin-block: .5rem 0; }
+.public-intro { display: grid; grid-template-columns: 1.1fr .9fr; align-items: center; gap: 1.5rem; background: #e1eff1; border-radius: .85rem; padding: clamp(1rem, 4vw, 2.5rem); }
+.public-intro h1 { margin-block: 0 .6rem; letter-spacing: -.045em; }
+.public-intro p { max-width: 31rem; margin-block: 0; }
+.public-intro img { display: block; width: 100%; height: auto; aspect-ratio: 2; object-fit: cover; border-radius: .6rem; }
+.catalog-grid, .insight-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); }
+.catalog-grid h2, .insight-grid h2 { font-size: 1.28rem; }
+.insight-grid article { display: grid; align-content: start; gap: .8rem; }
+.insight-grid article > * { margin: 0; }
+.insight-grid summary { cursor: pointer; font-weight: 650; }
+.panel { box-shadow: 0 8px 24px #09213608; }
+.enquiry-form { margin-inline: auto; padding: clamp(1rem, 4vw, 2.2rem); }
+
+@media (max-width: 45rem) {
+  .site-header nav { flex-wrap: wrap; }
+  .hero, .public-intro, .feature-grid { grid-template-columns: 1fr; }
+  .hero-image { min-height: 0; height: auto; aspect-ratio: 1.65; }
+  .site-content { padding-top: 1rem; }
+}
 .section-name { text-transform: capitalize; }
 [aria-pressed="true"] { background: #102541; }
 [role="alert"] { color: #9e2727; }

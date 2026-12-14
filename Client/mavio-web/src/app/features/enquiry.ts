@@ -9,11 +9,15 @@ import type { CatalogEntry } from './public';
 @Component({
   imports: [ReactiveFormsModule],
   template: `
-    <h1>{{ kind === 'Quotation' ? 'Request a quotation' : 'Contact MAVIO Infotech' }}</h1>
+    <header class="public-intro">
+      <div><h1>{{ kind === 'Quotation' ? 'Request a quotation' : 'Contact MAVIO Infotech' }}</h1>
+      <p>Tell us what you want to build, improve, or automate.</p></div>
+      <img src="/media/studio.jpg" width="1536" height="1024" alt="">
+    </header>
     @if (reference()) {
       <p role="status">Your request was received. Keep your reference <strong>{{ reference() }}</strong>.</p>
     } @else {
-      <form class="panel form" [formGroup]="form" (ngSubmit)="submit()">
+      <form class="panel form enquiry-form" [formGroup]="form" (ngSubmit)="submit()">
         <label>Your name <input formControlName="name" maxlength="150" autocomplete="name" required></label>
         <label>Company <input formControlName="company" maxlength="150" autocomplete="organization"></label>
         <label>Email <input type="email" formControlName="email" maxlength="254" autocomplete="email" required></label>
