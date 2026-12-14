@@ -1,6 +1,6 @@
 <a class="skip-link" href="#main-content">Skip to content</a>
 @if (!adminLayout()) {
-<header class="site-header" (keydown.escape)="menuOpen = false">
+<header class="site-header" (keydown.escape)="closeNavigation()">
   <app-brand-logo [dark]="true" />
   <div class="header-controls">
     <label class="theme-picker"><span>Theme</span>
@@ -9,32 +9,29 @@
       </select>
     </label>
     <button class="menu-toggle" type="button" aria-controls="main-navigation"
-      [attr.aria-expanded]="menuOpen" (click)="menuOpen = !menuOpen">{{ menuOpen ? 'Close menu' : 'Menu' }}</button>
+      [attr.aria-expanded]="menuOpen" (click)="menuOpen ? closeNavigation() : menuOpen = true">{{ menuOpen ? 'Close menu' : 'Menu' }}</button>
   </div>
   <nav id="main-navigation" aria-label="Main navigation" [class.menu-open]="menuOpen">
-    <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" ariaCurrentWhenActive="page" (click)="menuOpen = false">Home</a>
-    <a routerLink="/about" routerLinkActive="active" ariaCurrentWhenActive="page" (click)="menuOpen = false">About Us</a>
-    <details #serviceMenu routerLinkActive="active" (keydown.escape)="serviceMenu.open = false">
-      <summary>Services</summary>
-      <div class="dropdown">
-        <a routerLink="/services" (click)="serviceMenu.open = false; menuOpen = false">All services</a>
-        @for (item of services; track item.id) {
-          <a [routerLink]="['/services', item.id]" (click)="serviceMenu.open = false; menuOpen = false">{{ item.name }}</a>
-        }
-      </div>
-    </details>
-    <details #productMenu routerLinkActive="active" (keydown.escape)="productMenu.open = false">
-      <summary>Products</summary>
-      <div class="dropdown">
-        <a routerLink="/products" (click)="productMenu.open = false; menuOpen = false">All products</a>
-        @for (item of products; track item.id) {
-          <a [routerLink]="['/products', item.id]" (click)="productMenu.open = false; menuOpen = false">{{ item.name }}</a>
-        }
-      </div>
-    </details>
-    <a routerLink="/industries" routerLinkActive="active" ariaCurrentWhenActive="page" (click)="menuOpen = false">Industries</a>
-    <a routerLink="/contact" routerLinkActive="active" ariaCurrentWhenActive="page" (click)="menuOpen = false">Contact Us</a>
-    <a class="button" routerLink="/quotation" routerLinkActive="active" ariaCurrentWhenActive="page" (click)="menuOpen = false">Get a Quote</a>
+    <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" ariaCurrentWhenActive="page" (click)="closeNavigation()">Home</a>
+    <a routerLink="/about" routerLinkActive="active" ariaCurrentWhenActive="page" (click)="closeNavigation()">About Us</a>
+    @for (group of navGroups; track group.path) {
+      <details #disclosure routerLinkActive="active" [open]="activeDropdown === group.path"
+        (pointerenter)="hoverDropdown($event, group.path)"
+        (pointerleave)="leaveDropdown($event, disclosure, group.path)"
+        (focusout)="leaveDropdownFocus($event, disclosure, group.path)"
+        (keydown.escape)="closeDropdown($event, trigger, group.path)">
+        <summary #trigger (click)="activateDropdown($event, group.path)">{{ group.label }}</summary>
+        <div class="dropdown">
+          <a [routerLink]="['/', group.path]" (click)="closeNavigation()">All {{ group.path }}</a>
+          @for (item of group.items; track item.id) {
+            <a [routerLink]="['/', group.path, item.id]" (click)="closeNavigation()">{{ item.name }}</a>
+          }
+        </div>
+      </details>
+    }
+    <a routerLink="/industries" routerLinkActive="active" ariaCurrentWhenActive="page" (click)="closeNavigation()">Industries</a>
+    <a routerLink="/contact" routerLinkActive="active" ariaCurrentWhenActive="page" (click)="closeNavigation()">Contact Us</a>
+    <a class="button" routerLink="/quotation" routerLinkActive="active" ariaCurrentWhenActive="page" (click)="closeNavigation()">Get a Quote</a>
   </nav>
 </header>
 }

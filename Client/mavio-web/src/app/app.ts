@@ -6,6 +6,8 @@ import { BrandLogo } from './shared/brand-logo';
 import { SiteFooter } from './shared/site-footer';
 import { products, services } from './features/solutions-data';
 
+type Dropdown = 'services' | 'products';
+
 type Theme = 'system' | 'light' | 'dark';
 
 @Component({
@@ -15,8 +17,11 @@ type Theme = 'system' | 'light' | 'dark';
   styleUrl: './app.scss'
 })
 export class App {
-  protected readonly services = services;
-  protected readonly products = products;
+  protected readonly navGroups = [
+    { path: 'services', label: 'Services', items: services },
+    { path: 'products', label: 'Products', items: products }
+  ] as const;
+  protected activeDropdown: Dropdown | null = null;
   protected menuOpen = false;
   protected readonly adminLayout = signal(false);
   private readonly document = inject(DOCUMENT);
@@ -33,6 +38,7 @@ export class App {
     this.applyTheme();
     router.events.pipe(takeUntilDestroyed()).subscribe(event => {
       if (!(event instanceof NavigationEnd)) return;
+      this.closeNavigation();
       const path = router.parseUrl(event.urlAfterRedirects).root.children['primary']?.segments.map(segment => segment.path).join('/') ?? '';
       this.adminLayout.set(path === 'admin');
       let route = router.routerState.snapshot.root;
@@ -57,6 +63,41 @@ export class App {
       meta.updateTag({ property: 'og:url', content: canonical });
       meta.updateTag({ name: 'robots', content: path === 'admin' || route.routeConfig?.path === '**' ? 'noindex' : 'index,follow' });
     });
+  }
+
+  protected hoverDropdown(event: PointerEvent, group: Dropdown): void {
+    if (event.pointerType === 'mouse') this.activeDropdown = group;
+  }
+
+  protected leaveDropdown(event: PointerEvent, disclosure: HTMLDetailsElement, group: Dropdown): void {
+    if (event.pointerType === 'mouse' && this.activeDropdown === group &&
+        !disclosure.querySelector('.dropdown')?.contains(this.document.activeElement)) {
+      this.activeDropdown = null;
+    }
+  }
+
+  protected leaveDropdownFocus(event: FocusEvent, disclosure: HTMLDetailsElement, group: Dropdown): void {
+    if (this.activeDropdown === group && !disclosure.contains(event.relatedTarget as Node | null)) {
+      this.activeDropdown = null;
+    }
+  }
+
+  protected activateDropdown(event: PointerEvent, group: Dropdown): void {
+    event.preventDefault();
+    if (event.pointerType === 'mouse') return;
+    this.activeDropdown = this.activeDropdown === group ? null : group;
+  }
+
+  protected closeDropdown(event: Event, trigger: HTMLElement, group: Dropdown): void {
+    if (this.activeDropdown !== group) return;
+    event.stopPropagation();
+    this.activeDropdown = null;
+    trigger.focus();
+  }
+
+  protected closeNavigation(): void {
+    this.activeDropdown = null;
+    this.menuOpen = false;
   }
 
   protected setTheme(value: string): void {

@@ -32,3 +32,50 @@ test('follows the system theme and persists an explicit selection on mobile', as
   await expect(page.getByRole('navigation', { name: 'Main navigation' })).toBeVisible();
   await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
 });
+
+
+test('opens only the hovered desktop dropdown and keeps its links reachable', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/');
+  const services = page.locator('summary').filter({ hasText: /^Services$/ });
+  const products = page.locator('summary').filter({ hasText: /^Products$/ });
+  const allServices = page.getByRole('link', { name: 'All services', exact: true });
+  const allProducts = page.getByRole('link', { name: 'All products', exact: true });
+
+  await services.hover();
+  await expect(allServices).toBeVisible();
+  await services.click();
+  await expect(allServices).toBeVisible();
+  await products.hover();
+  await expect(allProducts).toBeVisible();
+  await expect(allServices).toBeHidden();
+  await allProducts.hover();
+  await expect(allProducts).toBeVisible();
+  await page.getByRole('heading', { level: 1 }).hover();
+  await expect(allProducts).toBeHidden();
+
+  await services.focus();
+  await page.keyboard.press('Enter');
+  await page.keyboard.press('Tab');
+  await expect(allServices).toBeFocused();
+  await page.keyboard.press('Escape');
+  await expect(allServices).toBeHidden();
+  await expect(services).toBeFocused();
+});
+
+test.describe('touch navigation', () => {
+  test.use({ hasTouch: true, viewport: { width: 390, height: 844 } });
+
+  test('opens a single submenu with a tap', async ({ page }) => {
+    await page.goto('/');
+    await page.getByRole('button', { name: 'Menu', exact: true }).tap();
+    const nav = page.getByRole('navigation', { name: 'Main navigation' });
+    await nav.getByText('Services', { exact: true }).tap();
+    await expect(nav.getByRole('link', { name: 'All services' })).toBeVisible();
+    await nav.getByText('Products', { exact: true }).tap();
+    await expect(nav.getByRole('link', { name: 'All services' })).toBeHidden();
+    await nav.getByRole('link', { name: 'All products' }).tap();
+    await expect(page.getByRole('heading', { name: 'Products', exact: true })).toBeVisible();
+    await expect(nav).toBeHidden();
+  });
+});
