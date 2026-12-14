@@ -8,7 +8,7 @@ test('shows the logo and imagery and opens technology insights on mobile', async
       .toBeGreaterThan(0);
   }
   await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth)).toBe(390);
-  await page.getByRole('navigation', { name: 'Main navigation' }).getByRole('link', { name: 'Insights' }).click();
+  await page.getByRole('navigation', { name: 'Company' }).getByRole('link', { name: 'Insights' }).click();
   await expect(page.getByRole('heading', { name: 'Technology insights' })).toBeVisible();
   await expect(page.getByRole('article')).toHaveCount(3);
   await page.getByText('Read the takeaway', { exact: true }).first().click();

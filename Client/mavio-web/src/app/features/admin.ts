@@ -6,6 +6,7 @@ import { firstValueFrom } from 'rxjs';
 import { api, apiError } from '../core/api';
 import { Operations, OperationsTab } from './operations';
 import { Users } from './users';
+import { BrandLogo } from '../shared/brand-logo';
 
 const statuses = ['New', 'Contacted', 'InDiscussion', 'QuotationSent', 'Converted', 'Rejected', 'Closed'] as const;
 type Status = typeof statuses[number];
@@ -24,28 +25,32 @@ interface Dashboard {
 type AdminTab = 'enquiries' | 'users' | OperationsTab;
 
 @Component({
-  imports: [ReactiveFormsModule, DatePipe, Operations, Users],
+  imports: [ReactiveFormsModule, DatePipe, Operations, Users, BrandLogo],
   template: `
-    <h1>Administration</h1>
+    <header class="admin-heading"><app-brand-logo /><h1>Administration</h1></header>
     @if (error()) { <p role="alert">{{ error() }}</p> }
     @if (busy()) { <p role="status">Working…</p> }
     @if (session() === 'signed-out') {
-      <form class="panel form" [formGroup]="credentials" (ngSubmit)="login()">
+      <form class="panel form admin-login" [formGroup]="credentials" (ngSubmit)="login()">
         <label>Email <input type="email" formControlName="email" autocomplete="username" required></label>
         <label>Password <input type="password" formControlName="password" autocomplete="current-password" required></label>
         <button [disabled]="busy()">Sign in</button>
       </form>
     }
     @if (session() === 'signed-in') {
-      <button type="button" [disabled]="busy()" (click)="logout()">Sign out</button>
-      <nav class="filters panel" aria-label="Administration sections">
+      <div class="admin-workspace">
+      <aside class="admin-sidebar">
+      <nav class="panel" aria-label="Administration sections">
         <button type="button" [attr.aria-pressed]="tab() === 'enquiries'" (click)="showEnquiries()">Enquiries</button>
         @if (administrator()) {
           @for (section of sections; track section) {
             <button type="button" class="section-name" [attr.aria-pressed]="tab() === section" (click)="tab.set(section)">{{ section }}</button>
           }
         }
+        <button type="button" [disabled]="busy()" (click)="logout()">Sign out</button>
       </nav>
+      </aside>
+      <div class="admin-workspace-content">
       @switch (tab()) {
         @case ('customers') { <app-operations tab="customers" /> }
         @case ('quotations') { <app-operations tab="quotations" /> }
@@ -145,6 +150,8 @@ type AdminTab = 'enquiries' | 'users' | OperationsTab;
       }
         }
       }
+      </div>
+      </div>
     }
   `
 })

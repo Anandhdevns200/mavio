@@ -5,6 +5,7 @@ import { ActivatedRoute } from '@angular/router';
 import { finalize } from 'rxjs';
 import { api, apiError } from '../core/api';
 import type { CatalogEntry } from './public';
+import { services as serviceDetails, products } from './solutions-data';
 
 @Component({
   imports: [ReactiveFormsModule],
@@ -18,22 +19,32 @@ import type { CatalogEntry } from './public';
       <p role="status">Your request was received. Keep your reference <strong>{{ reference() }}</strong>.</p>
     } @else {
       <form class="panel form enquiry-form" [formGroup]="form" (ngSubmit)="submit()">
-        <label>Your name <input formControlName="name" maxlength="150" autocomplete="name" required></label>
+        <label>Your name <input formControlName="name" maxlength="150" autocomplete="name" required
+          [attr.aria-invalid]="invalid('name')" [attr.aria-describedby]="invalid('name') ? 'name-error' : null"></label>
+        @if (invalid('name')) { <span class="field-error" id="name-error">Enter your name.</span> }
         <label>Company <input formControlName="company" maxlength="150" autocomplete="organization"></label>
-        <label>Email <input type="email" formControlName="email" maxlength="254" autocomplete="email" required></label>
+        <label>Email <input type="email" formControlName="email" maxlength="254" autocomplete="email" required
+          [attr.aria-invalid]="invalid('email')" [attr.aria-describedby]="invalid('email') ? 'email-error' : null"></label>
+        @if (invalid('email')) { <span class="field-error" id="email-error">Enter a valid email address.</span> }
         <label>Phone <input type="tel" formControlName="phone" maxlength="40" autocomplete="tel"></label>
         <label>Required service
-          <select formControlName="service" required>
+          <select formControlName="service" required [attr.aria-invalid]="invalid('service')" [attr.aria-describedby]="invalid('service') ? 'service-error' : null">
             <option value="">Select a service</option>
             @for (service of services(); track service.id) { <option [value]="service.name">{{ service.name }}</option> }
+            @for (product of productOptions; track product.id) { <option [value]="product.name">{{ product.name }} — early access</option> }
             <option value="Other">Other</option>
           </select>
         </label>
+        @if (invalid('service')) { <span class="field-error" id="service-error">Select a service or product.</span> }
         <label>Estimated budget <input formControlName="budget" maxlength="100"></label>
         <label>Preferred timeline <input formControlName="timeline" maxlength="100"></label>
-        <label>Project description <textarea formControlName="description" minlength="10" maxlength="4000" rows="5" required></textarea></label>
+        <label>Project description <textarea formControlName="description" minlength="10" maxlength="4000" rows="5" required
+          [attr.aria-invalid]="invalid('description')" [attr.aria-describedby]="invalid('description') ? 'description-error' : null"></textarea></label>
+        @if (invalid('description')) { <span class="field-error" id="description-error">Enter at least 10 characters about your project.</span> }
         <label hidden>Website <input formControlName="website" tabindex="-1" autocomplete="off"></label>
-        <label class="check"><input type="checkbox" formControlName="consent" required> I agree to MAVIO using these details to respond to my request.</label>
+        <label class="check"><input type="checkbox" formControlName="consent" required
+          [attr.aria-invalid]="invalid('consent')" [attr.aria-describedby]="invalid('consent') ? 'consent-error' : null"> I agree to MAVIO using these details to respond to my request.</label>
+        @if (invalid('consent')) { <span class="field-error" id="consent-error">Give consent before submitting.</span> }
         @if (error()) { <p role="alert">{{ error() }}</p> }
         <button [disabled]="submitting()">{{ submitting() ? 'Sending…' : 'Send request' }}</button>
       </form>
@@ -43,7 +54,9 @@ import type { CatalogEntry } from './public';
 export class EnquiryForm {
   private readonly http = inject(HttpClient);
   private readonly fb = inject(FormBuilder).nonNullable;
-  protected readonly kind: 'Contact' | 'Quotation' = inject(ActivatedRoute).snapshot.data['kind'];
+  private readonly route = inject(ActivatedRoute).snapshot;
+  protected readonly kind: 'Contact' | 'Quotation' = this.route.data['kind'];
+  protected readonly productOptions = products;
   protected readonly services = signal<CatalogEntry[]>([]);
   protected readonly submitting = signal(false);
   protected readonly reference = signal('');
@@ -63,10 +76,23 @@ export class EnquiryForm {
   });
 
   constructor() {
+    const selection = this.route.queryParamMap.get('selection');
+    const product = products.find(item => item.name === selection);
+    if (product) this.form.controls.service.setValue(product.name);
     this.http.get<CatalogEntry[]>(api + '/services').subscribe({
-      next: items => this.services.set(items),
+      next: items => {
+        this.services.set(items);
+        const detail = serviceDetails.find(item => item.name === selection);
+        const preselected = items.find(item => item.id === detail?.id);
+        if (preselected && !this.form.controls.service.value) this.form.controls.service.setValue(preselected.name);
+      },
       error: () => this.error.set('The service list could not load. You can select Other.')
     });
+  }
+
+  protected invalid(name: keyof typeof this.form.controls): boolean {
+    const field = this.form.controls[name];
+    return field.invalid && field.touched;
   }
 
   protected submit(): void {

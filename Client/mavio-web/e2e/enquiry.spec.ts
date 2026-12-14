@@ -2,8 +2,8 @@ import { expect, test } from '@playwright/test';
 
 test('public navigation and consent validation', async ({ page }) => {
   await page.goto('/');
-  await expect(page.getByRole('heading', { name: 'Engineering Possibilities' })).toBeVisible();
-  await page.getByRole('link', { name: 'Request a quote' }).click();
+  await expect(page.getByRole('heading', { name: /Engineering\s*Possibilities/ })).toBeVisible();
+  await page.getByRole('navigation', { name: 'Main navigation' }).getByRole('link', { name: 'Get a Quote' }).click();
   await expect(page.getByRole('heading', { name: 'Request a quotation' })).toBeVisible();
   await page.getByRole('button', { name: 'Send request' }).click();
   await expect(page.getByRole('alert')).toContainText('Enter your name');

@@ -1,0 +1,870 @@
+{
+  "count": 144,
+  "failures": [],
+  "results": [
+    {
+      "route": "/",
+      "width": 360,
+      "http": 200,
+      "overflow": false
+    },
+    {
+      "route": "/about",
+      "width": 360,
+      "http": 200,
+      "overflow": false
+    },
+    {
+      "route": "/services",
+      "width": 360,
+      "http": 200,
+      "overflow": false
+    },
+    {
+      "route": "/products",
+      "width": 360,
+      "http": 200,
+      "overflow": false
+    },
+    {
+      "route": "/industries",
+      "width": 360,
+      "http": 200,
+      "overflow": false
+    },
+    {
+      "route": "/insights",
+      "width": 360,
+      "http": 200,
+      "overflow": false
+    },
+    {
+      "route": "/contact",
+      "width": 360,
+      "http": 200,
+      "overflow": false
+    },
+    {
+      "route": "/quotation",
+      "width": 360,
+      "http": 200,
+      "overflow": false
+    },
+    {
+      "route": "/services/web",
+      "width": 360,
+      "http": 200,
+      "overflow": false
+    },
+    {
+      "route": "/services/api",
+      "width": 360,
+      "http": 200,
+      "overflow": false
+    },
+    {
+      "route": "/services/automation",
+      "width": 360,
+      "http": 200,
+      "overflow": false
+    },
+    {
+      "route": "/services/cloud",
+      "width": 360,
+      "http": 200,
+      "overflow": false
+    },
+    {
+      "route": "/services/database",
+      "width": 360,
+      "http": 200,
+      "overflow": false
+    },
+    {
+      "route": "/services/support",
+      "width": 360,
+      "http": 200,
+      "overflow": false
+    },
+    {
+      "route": "/services/mobile",
+      "width": 360,
+      "http": 200,
+      "overflow": false
+    },
+    {
+      "route": "/services/ai",
+      "width": 360,
+      "http": 200,
+      "overflow": false
+    },
+    {
+      "route": "/products/inventory",
+      "width": 360,
+      "http": 200,
+      "overflow": false
+    },
+    {
+      "route": "/products/flow",
+      "width": 360,
+      "http": 200,
+      "overflow": false
+    },
+    {
+      "route": "/products/connect",
+      "width": 360,
+      "http": 200,
+      "overflow": false
+    },
+    {
+      "route": "/privacy",
+      "width": 360,
+      "http": 200,
+      "overflow": false
+    },
+    {
+      "route": "/terms",
+      "width": 360,
+      "http": 200,
+      "overflow": false
+    },
+    {
+      "route": "/cookies",
+      "width": 360,
+      "http": 200,
+      "overflow": false
+    },
+    {
+      "route": "/admin",
+      "width": 360,
+      "http": 200,
+      "overflow": false
+    },
+    {
+      "route": "/missing-page",
+      "width": 360,
+      "http": 200,
+      "overflow": false
+    },
+    {
+      "route": "/",
+      "width": 390,
+      "http": 200,
+      "overflow": false
+    },
+    {
+      "route": "/about",
+      "width": 390,
+      "http": 200,
+      "overflow": false
+    },
+    {
+      "route": "/services",
+      "width": 390,
+      "http": 200,
+      "overflow": false
+    },
+    {
+      "route": "/products",
+      "width": 390,
+      "http": 200,
+      "overflow": false
+    },
+    {
+      "route": "/industries",
+      "width": 390,
+      "http": 200,
+      "overflow": false
+    },
+    {
+      "route": "/insights",
+      "width": 390,
+      "http": 200,
+      "overflow": false
+    },
+    {
+      "route": "/contact",
+      "width": 390,
+      "http": 200,
+      "overflow": false
+    },
+    {
+      "route": "/quotation",
+      "width": 390,
+      "http": 200,
+      "overflow": false
+    },
+    {
+      "route": "/services/web",
+      "width": 390,
+      "http": 200,
+      "overflow": false
+    },
+    {
+      "route": "/services/api",
+      "width": 390,
+      "http": 200,
+      "overflow": false
+    },
+    {
+      "route": "/services/automation",
+      "width": 390,
+      "http": 200,
+      "overflow": false
+    },
+    {
+      "route": "/services/cloud",
+      "width": 390,
+      "http": 200,
+      "overflow": false
+    },
+    {
+      "route": "/services/database",
+      "width": 390,
+      "http": 200,
+      "overflow": false
+    },
+    {
+      "route": "/services/support",
+      "width": 390,
+      "http": 200,
+      "overflow": false
+    },
+    {
+      "route": "/services/mobile",
+      "width": 390,
+      "http": 200,
+      "overflow": false
+    },
+    {
+      "route": "/services/ai",
+      "width": 390,
+      "http": 200,
+      "overflow": false
+    },
+    {
+      "route": "/products/inventory",
+      "width": 390,
+      "http": 200,
+      "overflow": false
+    },
+    {
+      "route": "/products/flow",
+      "width": 390,
+      "http": 200,
+      "overflow": false
+    },
+    {
+      "route": "/products/connect",
+      "width": 390,
+      "http": 200,
+      "overflow": false
+    },
+    {
+      "route": "/privacy",
+      "width": 390,
+      "http": 200,
+      "overflow": false
+    },
+    {
+      "route": "/terms",
+      "width": 390,
+      "http": 200,
+      "overflow": false
+    },
+    {
+      "route": "/cookies",
+      "width": 390,
+      "http": 200,
+      "overflow": false
+    },
+    {
+      "route": "/admin",
+      "width": 390,
+      "http": 200,
+      "overflow": false
+    },
+    {
+      "route": "/missing-page",
+      "width": 390,
+      "http": 200,
+      "overflow": false
+    },
+    {
+      "route": "/",
+      "width": 768,
+      "http": 200,
+      "overflow": false
+    },
+    {
+      "route": "/about",
+      "width": 768,
+      "http": 200,
+      "overflow": false
+    },
+    {
+      "route": "/services",
+      "width": 768,
+      "http": 200,
+      "overflow": false
+    },
+    {
+      "route": "/products",
+      "width": 768,
+      "http": 200,
+      "overflow": false
+    },
+    {
+      "route": "/industries",
+      "width": 768,
+      "http": 200,
+      "overflow": false
+    },
+    {
+      "route": "/insights",
+      "width": 768,
+      "http": 200,
+      "overflow": false
+    },
+    {
+      "route": "/contact",
+      "width": 768,
+      "http": 200,
+      "overflow": false
+    },
+    {
+      "route": "/quotation",
+      "width": 768,
+      "http": 200,
+      "overflow": false
+    },
+    {
+      "route": "/services/web",
+      "width": 768,
+      "http": 200,
+      "overflow": false
+    },
+    {
+      "route": "/services/api",
+      "width": 768,
+      "http": 200,
+      "overflow": false
+    },
+    {
+      "route": "/services/automation",
+      "width": 768,
+      "http": 200,
+      "overflow": false
+    },
+    {
+      "route": "/services/cloud",
+      "width": 768,
+      "http": 200,
+      "overflow": false
+    },
+    {
+      "route": "/services/database",
+      "width": 768,
+      "http": 200,
+      "overflow": false
+    },
+    {
+      "route": "/services/support",
+      "width": 768,
+      "http": 200,
+      "overflow": false
+    },
+    {
+      "route": "/services/mobile",
+      "width": 768,
+      "http": 200,
+      "overflow": false
+    },
+    {
+      "route": "/services/ai",
+      "width": 768,
+      "http": 200,
+      "overflow": false
+    },
+    {
+      "route": "/products/inventory",
+      "width": 768,
+      "http": 200,
+      "overflow": false
+    },
+    {
+      "route": "/products/flow",
+      "width": 768,
+      "http": 200,
+      "overflow": false
+    },
+    {
+      "route": "/products/connect",
+      "width": 768,
+      "http": 200,
+      "overflow": false
+    },
+    {
+      "route": "/privacy",
+      "width": 768,
+      "http": 200,
+      "overflow": false
+    },
+    {
+      "route": "/terms",
+      "width": 768,
+      "http": 200,
+      "overflow": false
+    },
+    {
+      "route": "/cookies",
+      "width": 768,
+      "http": 200,
+      "overflow": false
+    },
+    {
+      "route": "/admin",
+      "width": 768,
+      "http": 200,
+      "overflow": false
+    },
+    {
+      "route": "/missing-page",
+      "width": 768,
+      "http": 200,
+      "overflow": false
+    },
+    {
+      "route": "/",
+      "width": 1024,
+      "http": 200,
+      "overflow": false
+    },
+    {
+      "route": "/about",
+      "width": 1024,
+      "http": 200,
+      "overflow": false
+    },
+    {
+      "route": "/services",
+      "width": 1024,
+      "http": 200,
+      "overflow": false
+    },
+    {
+      "route": "/products",
+      "width": 1024,
+      "http": 200,
+      "overflow": false
+    },
+    {
+      "route": "/industries",
+      "width": 1024,
+      "http": 200,
+      "overflow": false
+    },
+    {
+      "route": "/insights",
+      "width": 1024,
+      "http": 200,
+      "overflow": false
+    },
+    {
+      "route": "/contact",
+      "width": 1024,
+      "http": 200,
+      "overflow": false
+    },
+    {
+      "route": "/quotation",
+      "width": 1024,
+      "http": 200,
+      "overflow": false
+    },
+    {
+      "route": "/services/web",
+      "width": 1024,
+      "http": 200,
+      "overflow": false
+    },
+    {
+      "route": "/services/api",
+      "width": 1024,
+      "http": 200,
+      "overflow": false
+    },
+    {
+      "route": "/services/automation",
+      "width": 1024,
+      "http": 200,
+      "overflow": false
+    },
+    {
+      "route": "/services/cloud",
+      "width": 1024,
+      "http": 200,
+      "overflow": false
+    },
+    {
+      "route": "/services/database",
+      "width": 1024,
+      "http": 200,
+      "overflow": false
+    },
+    {
+      "route": "/services/support",
+      "width": 1024,
+      "http": 200,
+      "overflow": false
+    },
+    {
+      "route": "/services/mobile",
+      "width": 1024,
+      "http": 200,
+      "overflow": false
+    },
+    {
+      "route": "/services/ai",
+      "width": 1024,
+      "http": 200,
+      "overflow": false
+    },
+    {
+      "route": "/products/inventory",
+      "width": 1024,
+      "http": 200,
+      "overflow": false
+    },
+    {
+      "route": "/products/flow",
+      "width": 1024,
+      "http": 200,
+      "overflow": false
+    },
+    {
+      "route": "/products/connect",
+      "width": 1024,
+      "http": 200,
+      "overflow": false
+    },
+    {
+      "route": "/privacy",
+      "width": 1024,
+      "http": 200,
+      "overflow": false
+    },
+    {
+      "route": "/terms",
+      "width": 1024,
+      "http": 200,
+      "overflow": false
+    },
+    {
+      "route": "/cookies",
+      "width": 1024,
+      "http": 200,
+      "overflow": false
+    },
+    {
+      "route": "/admin",
+      "width": 1024,
+      "http": 200,
+      "overflow": false
+    },
+    {
+      "route": "/missing-page",
+      "width": 1024,
+      "http": 200,
+      "overflow": false
+    },
+    {
+      "route": "/",
+      "width": 1440,
+      "http": 200,
+      "overflow": false
+    },
+    {
+      "route": "/about",
+      "width": 1440,
+      "http": 200,
+      "overflow": false
+    },
+    {
+      "route": "/services",
+      "width": 1440,
+      "http": 200,
+      "overflow": false
+    },
+    {
+      "route": "/products",
+      "width": 1440,
+      "http": 200,
+      "overflow": false
+    },
+    {
+      "route": "/industries",
+      "width": 1440,
+      "http": 200,
+      "overflow": false
+    },
+    {
+      "route": "/insights",
+      "width": 1440,
+      "http": 200,
+      "overflow": false
+    },
+    {
+      "route": "/contact",
+      "width": 1440,
+      "http": 200,
+      "overflow": false
+    },
+    {
+      "route": "/quotation",
+      "width": 1440,
+      "http": 200,
+      "overflow": false
+    },
+    {
+      "route": "/services/web",
+      "width": 1440,
+      "http": 200,
+      "overflow": false
+    },
+    {
+      "route": "/services/api",
+      "width": 1440,
+      "http": 200,
+      "overflow": false
+    },
+    {
+      "route": "/services/automation",
+      "width": 1440,
+      "http": 200,
+      "overflow": false
+    },
+    {
+      "route": "/services/cloud",
+      "width": 1440,
+      "http": 200,
+      "overflow": false
+    },
+    {
+      "route": "/services/database",
+      "width": 1440,
+      "http": 200,
+      "overflow": false
+    },
+    {
+      "route": "/services/support",
+      "width": 1440,
+      "http": 200,
+      "overflow": false
+    },
+    {
+      "route": "/services/mobile",
+      "width": 1440,
+      "http": 200,
+      "overflow": false
+    },
+    {
+      "route": "/services/ai",
+      "width": 1440,
+      "http": 200,
+      "overflow": false
+    },
+    {
+      "route": "/products/inventory",
+      "width": 1440,
+      "http": 200,
+      "overflow": false
+    },
+    {
+      "route": "/products/flow",
+      "width": 1440,
+      "http": 200,
+      "overflow": false
+    },
+    {
+      "route": "/products/connect",
+      "width": 1440,
+      "http": 200,
+      "overflow": false
+    },
+    {
+      "route": "/privacy",
+      "width": 1440,
+      "http": 200,
+      "overflow": false
+    },
+    {
+      "route": "/terms",
+      "width": 1440,
+      "http": 200,
+      "overflow": false
+    },
+    {
+      "route": "/cookies",
+      "width": 1440,
+      "http": 200,
+      "overflow": false
+    },
+    {
+      "route": "/admin",
+      "width": 1440,
+      "http": 200,
+      "overflow": false
+    },
+    {
+      "route": "/missing-page",
+      "width": 1440,
+      "http": 200,
+      "overflow": false
+    },
+    {
+      "route": "/",
+      "width": 1920,
+      "http": 200,
+      "overflow": false
+    },
+    {
+      "route": "/about",
+      "width": 1920,
+      "http": 200,
+      "overflow": false
+    },
+    {
+      "route": "/services",
+      "width": 1920,
+      "http": 200,
+      "overflow": false
+    },
+    {
+      "route": "/products",
+      "width": 1920,
+      "http": 200,
+      "overflow": false
+    },
+    {
+      "route": "/industries",
+      "width": 1920,
+      "http": 200,
+      "overflow": false
+    },
+    {
+      "route": "/insights",
+      "width": 1920,
+      "http": 200,
+      "overflow": false
+    },
+    {
+      "route": "/contact",
+      "width": 1920,
+      "http": 200,
+      "overflow": false
+    },
+    {
+      "route": "/quotation",
+      "width": 1920,
+      "http": 200,
+      "overflow": false
+    },
+    {
+      "route": "/services/web",
+      "width": 1920,
+      "http": 200,
+      "overflow": false
+    },
+    {
+      "route": "/services/api",
+      "width": 1920,
+      "http": 200,
+      "overflow": false
+    },
+    {
+      "route": "/services/automation",
+      "width": 1920,
+      "http": 200,
+      "overflow": false
+    },
+    {
+      "route": "/services/cloud",
+      "width": 1920,
+      "http": 200,
+      "overflow": false
+    },
+    {
+      "route": "/services/database",
+      "width": 1920,
+      "http": 200,
+      "overflow": false
+    },
+    {
+      "route": "/services/support",
+      "width": 1920,
+      "http": 200,
+      "overflow": false
+    },
+    {
+      "route": "/services/mobile",
+      "width": 1920,
+      "http": 200,
+      "overflow": false
+    },
+    {
+      "route": "/services/ai",
+      "width": 1920,
+      "http": 200,
+      "overflow": false
+    },
+    {
+      "route": "/products/inventory",
+      "width": 1920,
+      "http": 200,
+      "overflow": false
+    },
+    {
+      "route": "/products/flow",
+      "width": 1920,
+      "http": 200,
+      "overflow": false
+    },
+    {
+      "route": "/products/connect",
+      "width": 1920,
+      "http": 200,
+      "overflow": false
+    },
+    {
+      "route": "/privacy",
+      "width": 1920,
+      "http": 200,
+      "overflow": false
+    },
+    {
+      "route": "/terms",
+      "width": 1920,
+      "http": 200,
+      "overflow": false
+    },
+    {
+      "route": "/cookies",
+      "width": 1920,
+      "http": 200,
+      "overflow": false
+    },
+    {
+      "route": "/admin",
+      "width": 1920,
+      "http": 200,
+      "overflow": false
+    },
+    {
+      "route": "/missing-page",
+      "width": 1920,
+      "http": 200,
+      "overflow": false
+    }
+  ]
+}

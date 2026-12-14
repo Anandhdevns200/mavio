@@ -1,17 +1,35 @@
-<header class="site-header">
-  <a class="brand" routerLink="/"><img src="/media/mavio-mark.svg" width="40" height="40" alt=""><span>{{ title }}</span></a>
-  <nav aria-label="Main navigation">
-    <a routerLink="/about">About</a>
-    <a routerLink="/services">Services</a>
-    <a routerLink="/products">Products</a>
-    <a routerLink="/insights">Insights</a>
-    <a routerLink="/contact">Contact</a>
-    <a class="button" routerLink="/quotation">Request a quote</a>
+<a class="skip-link" href="#main-content">Skip to content</a>
+@if (!adminLayout()) {
+<header class="site-header" (keydown.escape)="menuOpen = false">
+  <app-brand-logo [dark]="true" />
+  <button class="menu-toggle" type="button" aria-controls="main-navigation"
+    [attr.aria-expanded]="menuOpen" (click)="menuOpen = !menuOpen">{{ menuOpen ? 'Close menu' : 'Menu' }}</button>
+  <nav id="main-navigation" aria-label="Main navigation" [class.menu-open]="menuOpen">
+    <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" ariaCurrentWhenActive="page" (click)="menuOpen = false">Home</a>
+    <a routerLink="/about" routerLinkActive="active" ariaCurrentWhenActive="page" (click)="menuOpen = false">About Us</a>
+    <details #serviceMenu routerLinkActive="active" (keydown.escape)="serviceMenu.open = false">
+      <summary>Services</summary>
+      <div class="dropdown">
+        <a routerLink="/services" (click)="serviceMenu.open = false; menuOpen = false">All services</a>
+        @for (item of services; track item.id) {
+          <a [routerLink]="['/services', item.id]" (click)="serviceMenu.open = false; menuOpen = false">{{ item.name }}</a>
+        }
+      </div>
+    </details>
+    <details #productMenu routerLinkActive="active" (keydown.escape)="productMenu.open = false">
+      <summary>Products</summary>
+      <div class="dropdown">
+        <a routerLink="/products" (click)="productMenu.open = false; menuOpen = false">All products</a>
+        @for (item of products; track item.id) {
+          <a [routerLink]="['/products', item.id]" (click)="productMenu.open = false; menuOpen = false">{{ item.name }}</a>
+        }
+      </div>
+    </details>
+    <a routerLink="/industries" routerLinkActive="active" ariaCurrentWhenActive="page" (click)="menuOpen = false">Industries</a>
+    <a routerLink="/contact" routerLinkActive="active" ariaCurrentWhenActive="page" (click)="menuOpen = false">Contact Us</a>
+    <a class="button" routerLink="/quotation" routerLinkActive="active" ariaCurrentWhenActive="page" (click)="menuOpen = false">Get a Quote</a>
   </nav>
 </header>
-<main class="site-content"><router-outlet /></main>
-<footer class="site-footer">
-  <a class="brand" routerLink="/"><img src="/media/mavio-mark.svg" width="32" height="32" alt=""><span>{{ title }}</span></a>
-  <a routerLink="/insights">Technology insights</a>
-  <a routerLink="/admin">Administrator sign-in</a>
-</footer>
+}
+<main id="main-content" tabindex="-1" class="site-content"><router-outlet /></main>
+@if (!adminLayout()) { <app-site-footer /> }
