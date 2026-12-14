@@ -1,0 +1,14 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Mavio.API/Mavio.API.csproj" />
+    <Project Path="src/Mavio.Application/Mavio.Application.csproj" />
+    <Project Path="src/Mavio.Domain/Mavio.Domain.csproj" />
+    <Project Path="src/Mavio.Infrastructure/Mavio.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Mavio.API.IntegrationTests/Mavio.API.IntegrationTests.csproj" />
+    <Project Path="tests/Mavio.Application.Tests/Mavio.Application.Tests.csproj" />
+    <Project Path="tests/Mavio.Domain.Tests/Mavio.Domain.Tests.csproj" />
+    <Project Path="tests/Mavio.Infrastructure.Tests/Mavio.Infrastructure.Tests.csproj" />
+  </Folder>
+</Solution>

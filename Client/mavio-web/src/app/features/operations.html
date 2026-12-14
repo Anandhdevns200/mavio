@@ -1,0 +1,149 @@
+@if (error()) { <p role="alert">{{ error() }}</p> }
+@if (message()) { <p role="status">{{ message() }}</p> }
+@if (busy()) { <p role="status">Working…</p> }
+@switch (tab()) {
+  @case ('customers') {
+    <h2>Customers</h2>
+    <form class="filters" (ngSubmit)="list(1)">
+      <label>Search customers <input [formControl]="customerSearch" maxlength="150"></label>
+      <button [disabled]="busy()">Search</button>
+    </form>
+    <ul>
+      @for (item of customers(); track item.id) {
+        <li><button class="link-button" type="button" [disabled]="busy()" (click)="selectCustomer(item.id)">{{ item.name }} {{ item.company }}</button></li>
+      } @empty { <li>No customers on this page.</li> }
+    </ul>
+    <button type="button" [disabled]="busy()" (click)="newCustomer()">New customer</button>
+    <form class="panel form" [formGroup]="customer" (ngSubmit)="saveCustomer()">
+      <h3>{{ selectedCustomer() ? 'Edit customer' : 'Create customer' }}</h3>
+      <label>Name <input formControlName="name" maxlength="150" required></label>
+      <label>Company <input formControlName="company" maxlength="150"></label>
+      <label>Email <input type="email" formControlName="email" maxlength="254" required></label>
+      <label>Phone <input type="tel" formControlName="phone" maxlength="40"></label>
+      <button [disabled]="busy()">Save customer</button>
+    </form>
+    @if (selectedCustomer(); as item) {
+      <h3>Related records</h3>
+      <p>Customer ID <code>{{ item.customer.id }}</code></p>
+      <ul>
+        @for (quote of item.quotations; track quote.id) { <li>Quotation {{ quote.id }} · {{ quote.status }} · {{ quote.currency }} {{ quote.total }}</li> }
+        @for (project of item.projects; track project.id) { <li>Project {{ project.name }} · {{ project.status }}</li> }
+        @if (!item.quotations.length && !item.projects.length) { <li>No linked quotations or projects.</li> }
+      </ul>
+    }
+  }
+  @case ('quotations') {
+    <h2>Quotations</h2>
+    <ul>
+      @for (item of quotations(); track item.id) {
+        <li><button class="link-button" type="button" [disabled]="busy()" (click)="selectQuotation(item)">{{ item.id }} · {{ item.status }} · {{ item.currency }} {{ item.total }}</button></li>
+      } @empty { <li>No quotations on this page.</li> }
+    </ul>
+    @if (selectedQuotation(); as item) {
+      <article class="panel quotation-print">
+        <h3>MAVIO Infotech quotation</h3>
+        <p>{{ item.id }} · {{ item.status }} · Valid through {{ item.validUntil }}</p>
+        <p>Customer ID {{ item.customerId }}</p>
+        <ul>@for (line of item.items; track $index) { <li>{{ line.description }} · {{ line.quantity }} × {{ item.currency }} {{ line.unitPrice }}</li> }</ul>
+        <p>Subtotal {{ item.subtotal }} · Discount {{ item.discount }} · Tax {{ item.tax }}</p>
+        <p><strong>Total {{ item.currency }} {{ item.total }}</strong></p>
+        <div class="filters">
+          <button type="button" (click)="printQuotation()">Print or save as PDF</button>
+          @if (item.status === 'Draft') {
+            <button type="button" [disabled]="busy()" (click)="updateQuotation(item.id, 'Sent')">Mark sent</button>
+          }
+          @if (item.status === 'Sent') {
+            <button type="button" [disabled]="busy()" (click)="updateQuotation(item.id, 'Approved')">Approve</button>
+            <button type="button" [disabled]="busy()" (click)="updateQuotation(item.id, 'Rejected')">Reject</button>
+          }
+        </div>
+      </article>
+      @if (item.status === 'Approved') {
+        @if (invoice(); as bill) {
+          <section class="panel">
+            <h3>Invoice {{ bill.id }}</h3>
+            <p>{{ bill.currency }} {{ bill.paidAmount }} received of {{ bill.amount }}</p>
+            <ul>
+              @for (entry of bill.payments; track entry.reference) {
+                <li>{{ entry.receivedOn }} · {{ entry.reference }} · {{ bill.currency }} {{ entry.amount }}</li>
+              } @empty { <li>No payments recorded.</li> }
+            </ul>
+            @if (bill.paidAmount < bill.amount) {
+              <form class="form" [formGroup]="payment" (ngSubmit)="recordPayment(item.id)">
+                <label>Payment reference <input formControlName="reference" maxlength="100" required></label>
+                <label>Amount received <input formControlName="amount" type="number" min=".01" step=".01" required></label>
+                <label>Date received <input formControlName="receivedOn" type="date" required></label>
+                <button [disabled]="busy()">Record payment</button>
+              </form>
+            }
+          </section>
+        } @else {
+          <button type="button" [disabled]="busy()" (click)="issueInvoice(item.id)">Issue invoice</button>
+        }
+      }
+    }
+    <form class="panel form" [formGroup]="quotation" (ngSubmit)="saveQuotation()">
+      <h3>Create quotation</h3>
+      <label>Customer ID <input formControlName="customerId" required></label>
+      <label>Currency code <input formControlName="currency" maxlength="3" placeholder="INR" required></label>
+      <label>Valid through <input type="date" formControlName="validUntil" required></label>
+      <label>Tax rate (%) <input type="number" min="0" max="100" step=".01" formControlName="taxRate" required></label>
+      <label>Discount amount <input type="number" min="0" step=".01" formControlName="discount" required></label>
+      <div formArrayName="items" class="form">
+        @for (line of lines.controls; track line; let index = $index) {
+          <fieldset class="form" [formGroupName]="index">
+            <legend>Service line {{ index + 1 }}</legend>
+            <label>Description <input formControlName="description" maxlength="300" required></label>
+            <label>Quantity <input type="number" min=".01" max="99999" step=".01" formControlName="quantity" required></label>
+            <label>Unit price <input type="number" min="0" max="9999999" step=".01" formControlName="unitPrice" required></label>
+            @if (lines.length > 1) { <button type="button" (click)="lines.removeAt(index)">Remove line</button> }
+          </fieldset>
+        }
+      </div>
+      <button type="button" [disabled]="busy() || lines.length >= 50" (click)="addLine()">Add service line</button>
+      <button [disabled]="busy()">Create quotation</button>
+    </form>
+  }
+  @case ('projects') {
+    <h2>Projects</h2>
+    <ul>
+      @for (item of projects(); track item.id) {
+        <li><button class="link-button" type="button" [disabled]="busy()" (click)="selectProject(item)">{{ item.name }} · {{ item.status }} · {{ item.deadline }}</button></li>
+      } @empty { <li>No projects on this page.</li> }
+    </ul>
+    <button type="button" [disabled]="busy()" (click)="newProject()">New project</button>
+    <form class="panel form" [formGroup]="project" (ngSubmit)="saveProject()">
+      <h3>{{ selectedProject() ? 'Edit project' : 'Create project' }}</h3>
+      <label>Project name <input formControlName="name" maxlength="150" required></label>
+      <label>Customer ID <input formControlName="customerId" required></label>
+      <label>Deadline <input type="date" formControlName="deadline" required></label>
+      <label>Status <select formControlName="status">
+        @for (status of projectStatuses; track status) {
+          <option [value]="status">{{ status === 'OnHold' ? 'On hold' : status }}</option>
+        }
+      </select></label>
+      <label>Notes <textarea formControlName="notes" maxlength="4000" rows="4"></textarea></label>
+      <button [disabled]="busy()">Save project</button>
+    </form>
+    @if (selectedProject(); as item) {
+      <h3>Milestones</h3>
+      <ul>
+        @for (entry of item.milestones; track entry.id) {
+          <li>{{ entry.name }} · {{ entry.dueOn }} · {{ entry.completed ? 'Completed' : 'Open' }}
+            <button type="button" [disabled]="busy()" (click)="completeMilestone(item.id, entry)">{{ entry.completed ? 'Reopen' : 'Complete' }}</button>
+          </li>
+        } @empty { <li>No milestones yet.</li> }
+      </ul>
+      <form class="panel form" [formGroup]="milestone" (ngSubmit)="addMilestone(item.id)">
+        <label>Milestone name <input formControlName="name" maxlength="150" required></label>
+        <label>Due date <input type="date" formControlName="dueOn" [max]="item.deadline" required></label>
+        <button [disabled]="busy()">Add milestone</button>
+      </form>
+    }
+  }
+}
+<div class="filters">
+  <button type="button" [disabled]="busy() || page() <= 1" (click)="list(page() - 1)">Previous</button>
+  <span>Page {{ page() }}</span>
+  <button type="button" [disabled]="busy() || !nextPage()" (click)="list(page() + 1)">Next</button>
+</div>

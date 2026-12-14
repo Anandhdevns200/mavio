@@ -1,0 +1,11 @@
+.dotnet-home/
+.vs/
+**/bin/
+**/obj/
+**/node_modules/
+**/.angular/
+**/dist/
+.env
+.test-tools/
+**/playwright-report/
+**/test-results/

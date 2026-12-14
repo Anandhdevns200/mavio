@@ -1,0 +1,7 @@
+# Security guide
+
+The client uses same-origin routing. ASP.NET Core Identity hashes passwords and enforces login lockout. The portal lets administrators create staff accounts, assign the EnquiryViewer or EnquiryOperator role, and revoke or restore account access. Viewers can read enquiries. Operators can also update and convert them. Administrator provisioning is an operational command. Admin writes require a server-issued antiforgery token and an HttpOnly session cookie. Cookies require HTTPS outside Development.
+
+Enquiry creation uses server validation, a honeypot field, request-size and write-rate limits, and a unique submission key. The database enforces idempotency even if two requests arrive concurrently. Public and business requests use parameterized EF Core queries. Angular interpolates user content as text. Enquiry history records the operator ID and UTC timestamp. Audit rows record who changed a business record, the UTC timestamp and the request correlation ID. Email delivery logs retain the recipient category and success or failure without storing addresses or message bodies.
+
+Keep database credentials, SMTP credentials and bootstrap secrets in User Secrets or the deployment secret manager. Restrict access to the database, session key store and SMTP relay. Use a shared protected key directory across replicas for one environment. Verify that the ingress properly terminates TLS and handles client IP rate limiting before a public release. Set data retention requirements for enquiries and user changes before onboarding customer data.

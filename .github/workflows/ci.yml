@@ -1,0 +1,66 @@
+name: Build and test
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_USER: mavio_test
+          POSTGRES_PASSWORD: local-ci-database-only
+          POSTGRES_DB: mavio_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U mavio_test -d mavio_test"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      MAVIO_TEST_CONNECTION: Host=localhost;Database=mavio_test;Username=mavio_test;Password=local-ci-database-only
+      ConnectionStrings__Mavio: Host=localhost;Database=mavio_test;Username=mavio_test;Password=local-ci-database-only
+      CI: "true"
+      MAVIO_E2E_ADMIN_EMAIL: browser-admin@example.test
+      MAVIO_E2E_ADMIN_PASSWORD: Local.E2E.Password.123!
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: Client/mavio-web/package-lock.json
+      - run: dotnet restore Server/Mavio.slnx -p:NuGetAuditMode=all
+      - run: dotnet test Server/Mavio.slnx --no-restore -c Release
+      - run: dotnet list Server/Mavio.slnx package --vulnerable --include-transitive --format json > nuget-audit.json
+      - run: jq -e '[.projects[].frameworks[]? | (.topLevelPackages[]?, .transitivePackages[]?) | .vulnerabilities[]? | select(.severity == "High" or .severity == "Critical")] | length == 0' nuget-audit.json
+      - working-directory: Client/mavio-web
+        run: |
+          npm ci
+          npm run build
+          npm test -- --watch=false
+          npm audit --audit-level=high
+          npx playwright install --with-deps chromium
+      - run: |
+          export Admin__Email="$MAVIO_E2E_ADMIN_EMAIL"
+          export Admin__Password="$MAVIO_E2E_ADMIN_PASSWORD"
+          dotnet run --project Server/src/Mavio.API -c Release --no-build --launch-profile http -- --provision-admin
+          dotnet run --project Server/src/Mavio.API -c Release --no-build --launch-profile http > "$RUNNER_TEMP/mavio-api.log" 2>&1 &
+          for attempt in {1..30}; do
+            if curl --fail --silent http://localhost:5028/health/ready; then exit 0; fi
+            sleep 1
+          done
+          cat "$RUNNER_TEMP/mavio-api.log"
+          exit 1
+      - working-directory: Client/mavio-web
+        run: npx playwright test

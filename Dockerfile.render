@@ -1,0 +1,21 @@
+FROM node:24-bookworm-slim AS client
+WORKDIR /client
+COPY Client/mavio-web/package.json Client/mavio-web/package-lock.json ./
+RUN npm ci
+COPY Client/mavio-web/ ./
+RUN npm run build
+
+FROM mcr.microsoft.com/dotnet/sdk:10.0 AS server
+WORKDIR /server
+COPY Server/src/ src/
+RUN dotnet publish src/Mavio.API/Mavio.API.csproj -c Release -o /publish
+
+FROM mcr.microsoft.com/dotnet/aspnet:10.0.16
+WORKDIR /app
+COPY --from=server /publish/ ./
+COPY --from=client /client/dist/mavio-web/browser/ ./wwwroot/
+ENV ASPNETCORE_HTTP_PORTS=10000
+ENV Mavio__ServeWebClient=true
+EXPOSE 10000
+USER app
+ENTRYPOINT ["dotnet", "Mavio.API.dll"]

@@ -1,0 +1,47 @@
+services:
+  - type: web
+    name: mavio-infotech
+    runtime: docker
+    plan: free
+    region: singapore
+    dockerfilePath: ./Dockerfile.render
+    dockerContext: .
+    healthCheckPath: /health/ready
+    envVars:
+      - key: PORT
+        value: "10000"
+      - key: Mavio__EdgeTerminatesTls
+        value: "true"
+      - key: Mavio__TrustEdgeProto
+        value: "true"
+      - key: Mavio__MigrateOnStartup
+        value: "true"
+      - key: Mavio__ProvisionAdminOnStartup
+        value: "true"
+      - key: Admin__Email
+        sync: false
+      - key: Admin__Password
+        sync: false
+      - key: MavioDatabase__Host
+        fromDatabase:
+          name: mavio-postgres
+          property: host
+      - key: MavioDatabase__Name
+        fromDatabase:
+          name: mavio-postgres
+          property: database
+      - key: MavioDatabase__User
+        fromDatabase:
+          name: mavio-postgres
+          property: user
+      - key: MavioDatabase__Password
+        fromDatabase:
+          name: mavio-postgres
+          property: password
+
+databases:
+  - name: mavio-postgres
+    plan: free
+    region: singapore
+    postgresMajorVersion: "17"
+    ipAllowList: []

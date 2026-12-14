@@ -1,0 +1,43 @@
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: mavio
+      POSTGRES_USER: mavio
+      POSTGRES_PASSWORD: ${MAVIO_DB_PASSWORD:?Set MAVIO_DB_PASSWORD in .env}
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U mavio -d mavio"]
+      interval: 5s
+      timeout: 5s
+      retries: 15
+
+  server:
+    build: ./Server
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      MavioDatabase__Host: db
+      MavioDatabase__Name: mavio
+      MavioDatabase__User: mavio
+      MavioDatabase__Password: ${MAVIO_DB_PASSWORD}
+      Mavio__MigrateOnStartup: "true"
+      Mavio__WriteRateLimit: 240
+    depends_on:
+      db:
+        condition: service_healthy
+    volumes:
+      - server-keys:/keys
+
+  client:
+    build: ./Client/mavio-web
+    ports:
+      - "127.0.0.1:4200:8080"
+    depends_on:
+      - server
+
+volumes:
+  db-data:
+  server-keys:
