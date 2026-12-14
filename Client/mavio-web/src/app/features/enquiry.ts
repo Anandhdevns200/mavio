@@ -13,11 +13,12 @@ import { services as serviceDetails, products } from './solutions-data';
     <header class="public-intro">
       <div><h1>{{ kind === 'Quotation' ? 'Request a quotation' : 'Contact MAVIO Infotech' }}</h1>
       <p>Tell us what you want to build, improve, or automate.</p></div>
-      <img src="/media/studio.jpg" width="1536" height="1024" alt="">
+      <img src="/media/studio.webp" width="1536" height="1024" alt="">
     </header>
     @if (reference()) {
       <p role="status">Your request was received. Keep your reference <strong>{{ reference() }}</strong>.</p>
     } @else {
+      <div class="enquiry-layout">
       <form class="panel form enquiry-form" [formGroup]="form" (ngSubmit)="submit()">
         <label>Your name <input formControlName="name" maxlength="150" autocomplete="name" required
           [attr.aria-invalid]="invalid('name')" [attr.aria-describedby]="invalid('name') ? 'name-error' : null"></label>
@@ -48,6 +49,12 @@ import { services as serviceDetails, products } from './solutions-data';
         @if (error()) { <p role="alert">{{ error() }}</p> }
         <button [disabled]="submitting()">{{ submitting() ? 'Sending…' : 'Send request' }}</button>
       </form>
+      <aside class="panel enquiry-guide">
+        <h2>What happens next?</h2>
+        <p>Share the workflow you want to improve, who uses it, and any timeline or budget constraints.</p>
+        <ol><li>Submit your project details.</li><li>Keep the enquiry reference shown after submission.</li><li>MAVIO reviews your enquiry and can follow up at the email address you provide.</li></ol>
+      </aside>
+      </div>
     }
   `
 })

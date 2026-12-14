@@ -5,7 +5,8 @@ import { RouterLink } from '@angular/router';
   selector: 'app-brand-logo',
   imports: [RouterLink],
   template: `
-    <a class="brand" [class.brand-dark]="dark()" routerLink="/" aria-label="MAVIO Infotech home">
+    <a class="brand" [class.brand-dark]="dark()" routerLink="/"
+      [attr.aria-label]="tagline() ? 'MAVIO Infotech Engineering Possibilities, home' : 'MAVIO Infotech home'">
       <img src="/media/mavio-approved.svg" width="44" height="44" alt="">
       @if (!iconOnly()) {
         <span><strong>MAVIO<span class="brand-dot">.</span></strong><small>INFOTECH</small>

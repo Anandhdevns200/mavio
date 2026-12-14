@@ -2,8 +2,15 @@
 @if (!adminLayout()) {
 <header class="site-header" (keydown.escape)="menuOpen = false">
   <app-brand-logo [dark]="true" />
-  <button class="menu-toggle" type="button" aria-controls="main-navigation"
-    [attr.aria-expanded]="menuOpen" (click)="menuOpen = !menuOpen">{{ menuOpen ? 'Close menu' : 'Menu' }}</button>
+  <div class="header-controls">
+    <label class="theme-picker"><span>Theme</span>
+      <select #themePicker [value]="theme()" (change)="setTheme(themePicker.value)">
+        <option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option>
+      </select>
+    </label>
+    <button class="menu-toggle" type="button" aria-controls="main-navigation"
+      [attr.aria-expanded]="menuOpen" (click)="menuOpen = !menuOpen">{{ menuOpen ? 'Close menu' : 'Menu' }}</button>
+  </div>
   <nav id="main-navigation" aria-label="Main navigation" [class.menu-open]="menuOpen">
     <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" ariaCurrentWhenActive="page" (click)="menuOpen = false">Home</a>
     <a routerLink="/about" routerLinkActive="active" ariaCurrentWhenActive="page" (click)="menuOpen = false">About Us</a>

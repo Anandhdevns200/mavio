@@ -7,7 +7,7 @@ import { Component } from '@angular/core';
         <h1>Technology insights</h1>
         <p>Updates from the projects behind our applications, with a practical takeaway for each release.</p>
       </div>
-      <img src="/media/studio.jpg" width="1536" height="1024" alt="">
+      <img src="/media/studio.webp" width="1536" height="1024" alt="">
     </header>
     <section class="cards insight-grid" aria-label="Articles">
       @for (article of articles; track article.title) {

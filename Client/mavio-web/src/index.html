@@ -11,6 +11,18 @@
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://mavio-infotech.onrender.com/media/engineering.jpg">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" href="/media/plus-jakarta-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/media/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <script>
+    (() => {
+      let preference;
+      try { preference = localStorage.getItem('mavio-theme'); } catch {}
+      document.documentElement.dataset.theme = preference === 'dark' || preference === 'light'
+        ? preference : matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    })();
+  </script>
   <meta name="description" content="MAVIO Infotech builds custom applications, integrations and business automation.">
   <script type="application/ld+json">
     {"@context":"https://schema.org","@type":"Organization","name":"MAVIO Infotech","url":"https://mavio-infotech.onrender.com/","logo":"https://mavio-infotech.onrender.com/media/mavio-approved.svg","slogan":"Engineering Possibilities"}

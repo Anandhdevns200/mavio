@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test';
 
 test('public navigation and consent validation', async ({ page }) => {
   await page.goto('/');
-  await expect(page.getByRole('heading', { name: /Engineering\s*Possibilities/ })).toBeVisible();
+  await expect(page.getByRole('heading', { name: /Transforming ideas into powerful digital experiences/ })).toBeVisible();
   await page.getByRole('navigation', { name: 'Main navigation' }).getByRole('link', { name: 'Get a Quote' }).click();
   await expect(page.getByRole('heading', { name: 'Request a quotation' })).toBeVisible();
   await page.getByRole('button', { name: 'Send request' }).click();

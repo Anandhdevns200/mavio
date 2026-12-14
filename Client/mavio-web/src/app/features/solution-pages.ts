@@ -62,7 +62,7 @@ export class SolutionPage {
   imports: [RouterLink],
   template: `
     <header class="public-intro"><div><h1>Industries</h1><p>Explore how software can address everyday challenges in your industry.</p></div>
-      <img src="/media/studio.jpg" width="1536" height="1024" alt=""></header>
+      <img src="/media/studio.webp" width="1536" height="1024" alt=""></header>
     <section class="cards catalog-grid" aria-label="Industries">
       @for (item of items; track item.name) {
         <article><h2>{{ item.name }}</h2><p>{{ item.challenge }}</p><a [routerLink]="['/services', item.service]">Explore the related service</a></article>

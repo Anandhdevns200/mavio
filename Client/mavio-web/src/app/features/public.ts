@@ -4,19 +4,19 @@ import { ActivatedRoute, RouterLink } from '@angular/router';
 import { finalize } from 'rxjs';
 import { api, apiError } from '../core/api';
 import { BrandLogo } from '../shared/brand-logo';
-import { industries, processSteps } from './solutions-data';
+import { industries, processSteps, services } from './solutions-data';
 
 @Component({
   imports: [RouterLink],
   template: `
     <section class="hero">
       <div class="hero-copy">
-        <p class="eyebrow">Software development &amp; automation</p>
-        <h1>Engineering <em>Possibilities.</em></h1>
-        <p>We build reliable digital solutions that simplify businesses and accelerate growth.</p>
+        <p class="eyebrow">Engineering Possibilities</p>
+        <h1>Transforming ideas into <em>powerful digital experiences.</em></h1>
+        <p>MAVIO Infotech builds scalable software and intelligent automation for growing businesses.</p>
         <div class="hero-actions">
-          <a class="button" routerLink="/quotation">Start Your Project</a>
-          <a class="button button-outline" routerLink="/services">Explore Our Solutions</a>
+          <a class="button" routerLink="/services">Explore Our Solutions</a>
+          <a class="button button-outline" routerLink="/quotation">Discuss Your Project</a>
         </div>
       </div>
       <div class="hero-art"><img class="hero-image" src="/media/mavio-architecture.svg" width="480" height="390" alt="Interconnected application, data, API and cloud layers" fetchpriority="high"></div>
@@ -28,12 +28,12 @@ import { industries, processSteps } from './solutions-data';
       <h2>What we build</h2>
       <div class="cards feature-grid">
         <article>
-          <img class="feature-image" src="/media/studio.jpg" width="1536" height="1024" loading="lazy" alt="Software planning notebook beside a laptop">
+          <img class="feature-image" src="/media/studio.webp" width="1536" height="1024" loading="lazy" alt="Software planning notebook beside a laptop">
           <div class="feature-copy"><h3>Software services</h3><p>Web applications, systems integration, cloud deployment and automation.</p>
           <a routerLink="/services">Explore services <span aria-hidden="true">↗</span></a></div>
         </article>
         <article>
-          <img class="feature-image feature-image-right" src="/media/engineering.jpg" width="1536" height="1024" loading="lazy" alt="Server infrastructure and a software workstation">
+          <img class="feature-image feature-image-right" src="/media/engineering.webp" width="1536" height="1024" loading="lazy" alt="Server infrastructure and a software workstation">
           <div class="feature-copy"><h3>Products in development</h3><p>Tools for inventory, workflow approvals and customer management.</p>
           <a routerLink="/products">Explore products <span aria-hidden="true">↗</span></a></div>
         </article>
@@ -73,7 +73,7 @@ export class Home {
     <header class="public-intro">
       <div><app-brand-logo /><h1>About MAVIO Infotech</h1>
       <p>MAVIO Infotech is a founder-led technology company in Tamil Nadu, India. Anandhabalan founded MAVIO to build dependable software for everyday business operations.</p></div>
-      <img src="/media/studio.jpg" width="1536" height="1024" alt="Software architecture notes beside a laptop">
+      <img src="/media/studio.webp" width="1536" height="1024" alt="Software architecture notes beside a laptop">
     </header>
     <section class="cards">
       <article><h2>Vision</h2><p>Make dependable business software accessible to growing teams.</p></article>
@@ -98,14 +98,18 @@ export interface CatalogEntry { id: string; name: string; description: string; s
     <header class="public-intro">
       <div><h1>{{ category === 'services' ? 'Services' : 'Products' }}</h1>
       <p>{{ category === 'services' ? 'Custom engineering, from application development to ongoing support.' : 'See the business tools currently in development at MAVIO.' }}</p></div>
-      <img [src]="category === 'services' ? '/media/studio.jpg' : '/media/engineering.jpg'" width="1536" height="1024" alt="">
+      <img [src]="category === 'services' ? '/media/studio.webp' : '/media/engineering.webp'" width="1536" height="1024" alt="">
     </header>
     @if (loading()) { <p role="status">Loading…</p> }
     @if (error()) { <p role="alert">{{ error() }}</p> }
-    <section class="cards catalog-grid">
+    <section class="cards catalog-grid" [class.service-bento]="category === 'services'">
       @for (item of items(); track item.id) {
-        <article><h2><a [routerLink]="['/', category, item.id]">{{ item.name }}</a></h2><p>{{ item.description }}</p>
-          @if (item.status) { <p>{{ item.status }}</p> }
+        <article class="catalog-card">
+          <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M12 3 3 8l9 5 9-5-9-5ZM3 12l9 5 9-5M3 16l9 5 9-5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/></svg>
+          <h2><a [routerLink]="['/', category, item.id]">{{ item.name }}</a></h2><p>{{ item.description }}</p>
+          @if (item.status) { <span class="status-label">{{ item.status }}</span> }
+          @if (benefits.get(item.id); as benefit) { <p class="benefit">{{ benefit }}</p> }
+          <a class="catalog-link" [routerLink]="['/', category, item.id]" [attr.aria-label]="'Explore ' + item.name">Explore {{ category === 'services' ? 'service' : 'product' }} <span aria-hidden="true">↗</span></a>
         </article>
       }
     </section>
@@ -116,6 +120,7 @@ export class Catalog {
   protected readonly items = signal<CatalogEntry[]>([]);
   protected readonly loading = signal(true);
   protected readonly error = signal('');
+  protected readonly benefits = new Map(services.map(item => [item.id, item.benefit]));
 
   constructor() {
     inject(HttpClient).get<CatalogEntry[]>(api + '/' + this.category)
