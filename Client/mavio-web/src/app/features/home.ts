@@ -17,9 +17,6 @@ import { industries, processSteps } from './solutions-data';
       </div>
       <div class="hero-art"><img class="hero-image" src="/media/mavio-engineering-orbit.svg" width="480" height="390" alt="Interconnected application, data, API and cloud layers" fetchpriority="high"></div>
     </section>
-    <section class="stack-strip" aria-label="Technology stack">
-      <span>Our technology stack</span><strong>Angular</strong><strong>ASP.NET Core</strong><strong>PostgreSQL</strong><strong>Docker</strong>
-    </section>
     <section class="public-section home-section">
       <h2>What we build</h2>
       <div class="cards feature-grid">

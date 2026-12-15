@@ -117,8 +117,6 @@ button[disabled] { opacity: .55; cursor: default; }
 .hero-image { display: block; width: 100%; height: 100%; min-height: 24rem; object-fit: cover; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: .65rem; margin-top: 1.5rem; }
 .button-outline { border: 1px solid #8ea4b3; background: transparent; }
-.stack-strip { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .8rem 1.3rem; padding: 1.15rem 0; border-bottom: 1px solid var(--line); }
-.stack-strip span { color: var(--muted); font-size: .9rem; }
 .public-section { padding-block: 1.6rem; }
 .public-section > h2, .insight-strip h2 { font-size: clamp(1.55rem, 3.1vw, 2.25rem); margin-block: 0 .55rem; letter-spacing: -.03em; }
 .feature-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -388,8 +386,6 @@ h2 { font-size: clamp(1.65rem, 3.5vw, 3rem); }
 }
 .hero .button-outline { color: #f4f8ff; background: #10192b; }
 .hero .button-outline:hover { background: #1e3050; }
-.stack-strip { justify-content: flex-start; column-gap: clamp(1rem, 4vw, 3rem); }
-.stack-strip strong { font-size: .9rem; }
 
 .public-section { padding-block: var(--section-space); }
 .public-section > h2, .insight-strip h2 { font-size: clamp(1.75rem, 3.6vw, 3rem); }
@@ -461,7 +457,6 @@ h2 { font-size: clamp(1.65rem, 3.5vw, 3rem); }
   .hero, .feature-grid { grid-template-columns: minmax(0, 1fr); }
   .hero-art { margin-top: 0; }
   .hero h1 { font-size: clamp(2.25rem, 8.7vw, 3.5rem); }
-  .stack-strip span { flex-basis: 100%; }
 }
 @media (forced-colors: active) {
   .hero em { background: none; color: CanvasText; }
