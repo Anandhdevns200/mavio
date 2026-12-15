@@ -150,7 +150,8 @@ button[disabled] { opacity: .55; cursor: default; }
 .site-header .active:not(.button) { color: var(--mint); }
 .site-header nav details.active summary { color: var(--mint); }
 .site-header details { position: relative; }
-.site-header summary { cursor: pointer; }
+.site-header summary { cursor: pointer; list-style: none; }
+.site-header summary::-webkit-details-marker { display: none; }
 .dropdown { position: absolute; top: 100%; left: 0; width: max-content; max-width: min(22rem, 85vw); display: grid; padding: .4rem; border: 1px solid #31505c; border-radius: var(--radius); background: var(--navy); }
 .dropdown a { padding: .55rem .7rem; }
 .brand { color: var(--ink); line-height: 1; }
