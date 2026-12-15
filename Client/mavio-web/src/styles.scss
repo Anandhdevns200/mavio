@@ -461,3 +461,15 @@ h2 { font-size: clamp(1.65rem, 3.5vw, 3rem); }
 @media (forced-colors: active) {
   .hero em { background: none; color: CanvasText; }
 }
+
+.public-intro .product-tagline { margin-bottom: .7rem; color: var(--ink); font-weight: 750; }
+.public-intro .product-demo-link { margin-inline-end: .55rem; }
+.public-intro .product-demo-shot { aspect-ratio: 8 / 5; object-fit: contain; border: 1px solid var(--line); }
+.product-demo-preview { display: grid; align-items: center; gap: clamp(1rem, 4vw, 3rem); grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); }
+.product-demo-preview li + li { margin-top: .55rem; }
+.product-demo-preview figure { margin: 0; }
+.product-demo-preview img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: var(--radius); }
+.product-demo-preview figcaption { margin-top: .5rem; color: var(--muted); font-size: .85rem; }
+@media (max-width: 48rem) {
+  .product-demo-preview { grid-template-columns: minmax(0, 1fr); }
+}

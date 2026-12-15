@@ -1,3 +1,4 @@
+import { productDemos } from './product-demos';
 import { Component, inject } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { BrandLogo } from '../shared/brand-logo';
@@ -10,11 +11,19 @@ import { industries, processSteps, products, services } from './solutions-data';
       <nav class="breadcrumbs" aria-label="Breadcrumb"><a routerLink="/">Home</a> /
         <a [routerLink]="product ? '/products' : '/services'">{{ product ? 'Products' : 'Services' }}</a> / <span>{{ item.name }}</span></nav>
       <header class="public-intro">
-        <div>@if (product) { <p class="eyebrow">Concept · Under development</p> }
-          <h1>{{ item.name }}</h1><p>{{ item.benefit }}</p>
+        <div>@if (demo; as live) { <p class="eyebrow">Interactive product demo</p> }
+          @else if (product) { <p class="eyebrow">Concept · Under development</p> }
+          <h1>{{ item.name }}</h1>
+          @if (demo; as live) {
+            <p class="product-tagline">{{ live.tagline }}</p>
+            <p>{{ live.intro }}</p>
+            <a class="button product-demo-link" [href]="live.url">Launch Live Demo</a>
+          } @else { <p>{{ item.benefit }}</p> }
           <a class="button" routerLink="/quotation" [queryParams]="{ selection: item.name }">{{ product ? 'Register interest' : 'Request a quotation' }}</a>
         </div>
-        @if (product) {
+        @if (demo; as live) {
+          <img class="product-demo-shot" [src]="live.dashboard" width="1440" height="900" [alt]="item.name + ' dashboard with fictional demo data'">
+        } @else if (product) {
           <div class="product-concept" [attr.data-product]="item.id">
             <strong>{{ item.name }}</strong><p>Illustrative dashboard concept</p>
             @for (capability of item.capabilities; track capability) { <span>{{ capability }}</span> }
@@ -25,13 +34,24 @@ import { industries, processSteps, products, services } from './solutions-data';
       </header>
       <section class="public-section cards">
         <article><h2>Business challenge</h2><p>{{ item.challenge }}</p></article>
-        <article><h2>{{ product ? 'Proposed features' : 'Key capabilities' }}</h2><ul>
-          @for (capability of item.capabilities; track capability) { <li>{{ capability }}</li> }
+        <article><h2>{{ product && !demo ? 'Proposed features' : 'Key capabilities' }}</h2><ul>
+          @for (capability of demo?.features ?? item.capabilities; track capability) { <li>{{ capability }}</li> }
         </ul></article>
         <article><h2>Who it serves</h2><p>{{ item.audience }}.</p>
           @if (!product) { <h3>Technology</h3><p>{{ item.stack }}</p> }
         </article>
       </section>
+      @if (demo; as live) {
+        <section class="public-section product-demo-preview">
+          <div>
+            <h2>Business benefits</h2>
+            <ul>@for (benefit of live.benefits; track benefit) { <li>{{ benefit }}</li> }</ul>
+            <p><strong>Built with</strong> Angular, ASP.NET Core, PostgreSQL and Docker.</p>
+          </div>
+          <figure><img [src]="live.feature" [alt]="live.featureAlt" width="1440" height="900" loading="lazy" decoding="async">
+            <figcaption>Screen from the public demo</figcaption></figure>
+        </section>
+      }
       @if (!product) {
         <section class="public-section"><h2>How we deliver</h2><ol class="cards process-list">
           @for (step of steps; track step.name) { <li><h3>{{ step.name }}</h3><p>{{ step.description }}</p></li> }
@@ -39,7 +59,10 @@ import { industries, processSteps, products, services } from './solutions-data';
       }
       <section class="public-section"><h2>Frequently asked questions</h2>
         @if (product) {
-          <details><summary>Is this product available?</summary><p>It is under development. Register interest to tell us which workflows you need.</p></details>
+          <details><summary>Is this product available?</summary>
+            @if (demo) { <p>Try the interactive demo with fictional data. No registration is required, and workspace changes are temporary.</p> }
+            @else { <p>It is under development. Register interest to tell us which workflows you need.</p> }
+          </details>
           <details><summary>Does registering interest commit me to a purchase?</summary><p>It sends an enquiry to MAVIO so we can follow up about your needs.</p></details>
         } @else {
           <details><summary>Can you work with our existing software?</summary><p>We review the tools, interfaces, and data you already use during discovery.</p></details>
@@ -55,6 +78,7 @@ export class SolutionPage {
   private readonly route = inject(ActivatedRoute).snapshot;
   protected readonly product = this.route.data['product'] === true;
   protected readonly solution = (this.product ? products : services).find(item => item.id === this.route.data['id']);
+  protected readonly demo = this.product && this.solution ? productDemos[this.solution.id] : undefined;
   protected readonly steps = processSteps;
 }
 

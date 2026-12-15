@@ -28,7 +28,7 @@ import { industries, processSteps } from './solutions-data';
         </article>
         <article>
           <img class="feature-image feature-image-right" src="/media/engineering.webp" width="1536" height="1024" loading="lazy" decoding="async" alt="Server infrastructure and a software workstation">
-          <div class="feature-copy"><h3>Products in development</h3><p>Tools for inventory, workflow approvals and customer management.</p>
+          <div class="feature-copy"><h3>Products and live demos</h3><p>Tools for inventory, workflow approvals and customer management.</p>
           <a routerLink="/products">Explore products <span aria-hidden="true">↗</span></a></div>
         </article>
       </div>
@@ -47,7 +47,7 @@ import { industries, processSteps } from './solutions-data';
     <section class="public-section home-section"><h2>Frequently asked questions</h2>
       <details><summary>What should I include in my enquiry?</summary><p>Tell us which process you want to improve, who uses it, and any timing or budget constraints.</p></details>
       <details><summary>Can you improve an existing application?</summary><p>Yes. We can review an existing system and identify which integrations or changes would have the greatest impact.</p></details>
-      <details><summary>Can I try a MAVIO product?</summary><p>Our products are under development. Register interest on the relevant product page to share what you need.</p></details>
+      <details><summary>Can I try a MAVIO product?</summary><p>Launch the Flow or Connect demo from its product page. You can also register interest to discuss your requirements.</p></details>
     </section>
     <section class="insight-strip">
       <div><h2>Technology insights</h2><p>Release notes and practical takeaways about the tools we use.</p></div>
