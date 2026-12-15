@@ -1,0 +1,142 @@
+@font-face {
+  font-family: Caveat;
+  src: url('/media/quotes/caveat-latin.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+}
+
+:host { display: block; margin-block: var(--section-space, 3rem); }
+header { margin-bottom: 1.25rem; }
+header h2 { margin-block: 0 .35rem; letter-spacing: -.045em; }
+header p { max-width: 62ch; margin-block: .4rem 0; color: var(--muted); }
+header .subtitle { font-weight: 700; color: var(--ink); }
+.editorial {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  touch-action: pan-y;
+  color: #f4f7ff;
+  border: 1px solid #4c5f80;
+  border-radius: var(--radius);
+  background: radial-gradient(ellipse at 0 100%, #123344, transparent 66%), linear-gradient(135deg, #101831, #080e1c);
+}
+.editorial::after {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  content: '';
+  background: radial-gradient(circle, #93c5fd30 1px, transparent 1px);
+  background-size: 1.4rem 1.4rem;
+  mask-image: linear-gradient(135deg, black, transparent 65%);
+}
+.quote-slide {
+  display: grid;
+  margin: 0;
+  align-items: center;
+  min-height: 23rem;
+}
+.quote-slide.with-portrait { grid-template-columns: minmax(12rem, 30%) minmax(0, 1fr); }
+.portrait {
+  height: 100%;
+  min-height: 17rem;
+  position: relative;
+  overflow: hidden;
+  background: #122436;
+}
+.portrait img { display: block; width: 100%; height: 100%; position: absolute; object-fit: cover; object-position: center 35%; filter: grayscale(1); }
+.portrait::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(120deg, #677ef130, transparent 48%, #0b213d70);
+  pointer-events: none;
+}
+.quote-copy { position: relative; padding: clamp(1.25rem, 5vw, 4.2rem); }
+.quote-copy::before {
+  content: '“';
+  position: absolute;
+  top: .55rem;
+  right: 1.35rem;
+  font: 700 clamp(5rem, 11vw, 9rem)/1 var(--display, sans-serif);
+  color: #b8c9ff25;
+  pointer-events: none;
+}
+.category {
+  margin: 0 0 1rem;
+  color: #9beaff;
+  font-size: .78rem;
+  font-weight: 750;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+blockquote { margin: 0 0 1.4rem; }
+blockquote p { margin: 0; max-width: 31ch; font: 700 clamp(1.55rem, 3.5vw, 3.15rem)/1.14 var(--display, var(--headings)); }
+blockquote span { color: #b6dcff; }
+@supports (background-clip: text) {
+  blockquote span { background: var(--feature-gradient); background-clip: text; color: transparent; }
+}
+.author { font: 700 clamp(1.7rem, 3vw, 2.5rem)/1.16 Caveat, 'Segoe Script', 'Brush Script MT', cursive; }
+.nickname { margin-inline-start: .5rem; color: #b7c8e6; }
+figcaption p { margin: .5rem 0; color: #c4d3ea; }
+.sources { display: flex; flex-wrap: wrap; gap: .35rem 1rem; font-size: .83rem; }
+.sources a { color: #b1dbff; text-underline-offset: .19em; }
+.controls {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .55rem;
+  padding: .75rem clamp(1rem, 3vw, 2rem);
+  border-top: 1px solid #465878;
+}
+.controls button { background: #253758; color: #f4f7ff; min-height: 2.75rem; min-width: 2.75rem; }
+.position { color: #c4d3ea; font-variant-numeric: tabular-nums; }
+.controls .rotation { margin-inline-start: auto; }
+.progress { height: 3px; background: #293c5a; }
+.progress span { display: block; height: 100%; background: var(--feature-gradient); transform-origin: left; animation: progress linear both; }
+.sr-status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+@keyframes progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes quote-enter { from { opacity: .45; transform: translateY(.35rem); } }
+@keyframes portrait-enter { from { opacity: .35; transform: scale(1.06); } }
+@media (prefers-reduced-motion: no-preference) {
+  blockquote { animation: quote-enter 410ms ease-out both; }
+  figcaption { animation: quote-enter 460ms 80ms ease-out both; }
+  .portrait img { animation: portrait-enter 550ms ease-out both; }
+}
+@media (max-width: 48rem) {
+  .quote-slide.with-portrait { grid-template-columns: minmax(0, 1fr); }
+  .portrait { min-height: 0; aspect-ratio: 1.8; }
+  .quote-slide { min-height: 0; }
+}
+@media (forced-colors: active) {
+  blockquote span { background: none; color: CanvasText; }
+}
+
+@keyframes slide-in { from { opacity: 0; } }
+@keyframes slide-out { to { opacity: 0; } }
+@keyframes highlight-in { from { background-position: 100% 0; } }
+@keyframes pattern-settle { from { transform: translate3d(-.45rem, .45rem, 0); } }
+@media (prefers-reduced-motion: no-preference) {
+  .quote-slide { animation: slide-in 300ms ease-out both; }
+  .quote-leaving {
+    position: absolute;
+    inset: 0 0 auto;
+    width: 100%;
+    z-index: -1;
+    pointer-events: none;
+    animation: slide-out 280ms ease-in both;
+  }
+
+  @supports (background-clip: text) {
+    blockquote span { background-size: 155% 100%; animation: highlight-in 650ms ease-out both; }
+  }
+
+  @supports (animation-timeline: view()) {
+    header h2, .editorial::after {
+      animation: pattern-settle linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 60%;
+    }
+  }
+}

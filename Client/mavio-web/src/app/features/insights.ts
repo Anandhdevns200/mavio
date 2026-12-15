@@ -1,6 +1,8 @@
+import { TechnicalQuoteCarousel } from '../shared/technical-quote-carousel';
 import { Component } from '@angular/core';
 
 @Component({
+  imports: [TechnicalQuoteCarousel],
   template: `
     <header class="public-intro">
       <div>
@@ -23,6 +25,7 @@ import { Component } from '@angular/core';
         </article>
       }
     </section>
+    <app-technical-quote-carousel placement="technology" />
   `
 })
 export class Insights {

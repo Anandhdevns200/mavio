@@ -1,9 +1,10 @@
+import { TechnicalQuoteCarousel } from '../shared/technical-quote-carousel';
 import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { industries, processSteps } from './solutions-data';
 
 @Component({
-  imports: [RouterLink],
+  imports: [RouterLink, TechnicalQuoteCarousel],
   template: `
     <section class="hero">
       <div class="hero-copy">
@@ -52,6 +53,11 @@ import { industries, processSteps } from './solutions-data';
       <div><h2>Technology insights</h2><p>Release notes and practical takeaways about the tools we use.</p></div>
       <a class="button" routerLink="/insights">Read the blog</a>
     </section>
+    @defer (on viewport) {
+      <app-technical-quote-carousel placement="home" />
+    } @placeholder {
+      <div aria-hidden="true" style="min-height: 28rem"></div>
+    }
     <section class="closing-cta"><h2>Have a project in mind?</h2><a class="button" routerLink="/quotation">Get a Quote</a></section>
   `
 })

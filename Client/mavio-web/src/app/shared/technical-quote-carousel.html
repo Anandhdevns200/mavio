@@ -1,0 +1,63 @@
+@if (current(); as item) {
+  <section class="quote-section" aria-labelledby="great-minds-title"
+    (mouseenter)="setHovered(true)" (mouseleave)="setHovered(false)"
+    (focusin)="setFocused($event)" (focusout)="setFocused($event)">
+    <header>
+      <h2 id="great-minds-title">Inspired by Great Minds</h2>
+      @if (placement() === 'home') {
+        <p class="subtitle">Timeless wisdom. Modern engineering.</p>
+        <p>Drawing inspiration from the visionaries who shaped the world of technology and software engineering.</p>
+      }
+    </header>
+
+    <div class="editorial" (pointerdown)="startSwipe($event)" (pointerup)="finishSwipe($event)"
+      (pointercancel)="cancelSwipe()">
+      @for (slide of [item]; track slide.id) {
+        <figure class="quote-slide" [class.with-portrait]="slide.imagePath" (animate.leave)="fadeOut($event)">
+          @if (slide.imagePath) {
+            <div class="portrait">
+              <img [src]="slide.imagePath" [alt]="slide.authorName" width="500" height="560"
+                loading="lazy" decoding="async" draggable="false">
+            </div>
+          }
+          <div class="quote-copy">
+            <p class="category">{{ slide.category }}</p>
+            <blockquote [attr.cite]="slide.quoteSource">
+              @if (quoteParts(); as parts) {
+                <p>“{{ parts.before }}<span>{{ parts.highlight }}</span>{{ parts.after }}”</p>
+              }
+            </blockquote>
+            <figcaption>
+              <strong class="author">{{ slide.authorName }}</strong>
+              @if (slide.penName) { <span class="nickname">“{{ slide.penName }}”</span> }
+              <p>{{ slide.profession }} · <cite>{{ slide.famousBook }}</cite></p>
+              <div class="sources">
+                <a [href]="slide.quoteSource">Quotation source</a>
+                @if (slide.imageSource && slide.imageLicence) {
+                  <a [href]="slide.imageSource">Photo by {{ slide.imageAttribution }}</a>
+                  <a [href]="'https://creativecommons.org/licenses/' + slide.imageLicence + '/'">Image licence</a><span>Resized and shown in monochrome</span>
+                }
+              </div>
+            </figcaption>
+          </div>
+        </figure>
+      }
+      @if (quotes().length > 1) {
+        <div class="controls">
+          <button type="button" (click)="move(-1)" aria-label="Previous quote">←</button>
+          <span class="position">{{ index() + 1 }} / {{ quotes().length }}</span>
+          <button type="button" (click)="move(1)" aria-label="Next quote">→</button>
+          @if (!motionDisabled()) {
+            <button type="button" class="rotation" (click)="isPaused() ? play() : pause()">
+              {{ isPaused() ? 'Play rotation' : 'Pause rotation' }}
+            </button>
+          }
+        </div>
+        <div class="progress" aria-hidden="true">
+          @if (rotating()) { @for (id of [item.id]; track id) { <span [style.animation-duration.ms]="duration()"></span> } }
+        </div>
+        <span class="sr-status" role="status">{{ status() }}</span>
+      }
+    </div>
+  </section>
+}

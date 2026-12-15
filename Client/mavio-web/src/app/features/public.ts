@@ -1,3 +1,4 @@
+import { TechnicalQuoteCarousel } from '../shared/technical-quote-carousel';
 import { HttpClient } from '@angular/common/http';
 import { Component, inject, signal } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
@@ -7,7 +8,7 @@ import { BrandLogo } from '../shared/brand-logo';
 import { processSteps, services } from './solutions-data';
 
 @Component({
-  imports: [BrandLogo, RouterLink],
+  imports: [BrandLogo, RouterLink, TechnicalQuoteCarousel],
   template: `
     <header class="public-intro">
       <div><app-brand-logo /><h1>About MAVIO Infotech</h1>
@@ -23,6 +24,7 @@ import { processSteps, services } from './solutions-data';
       <ol class="cards process-list">@for (step of steps; track step.name) { <li><h3>{{ step.name }}</h3><p>{{ step.description }}</p></li> }</ol>
       <p><a class="button" routerLink="/contact">Discuss your project</a></p>
     </section>
+    <app-technical-quote-carousel placement="about" />
   `
 })
 export class About {
@@ -32,7 +34,7 @@ export class About {
 export interface CatalogEntry { id: string; name: string; description: string; status?: string; }
 
 @Component({
-  imports: [RouterLink],
+  imports: [RouterLink, TechnicalQuoteCarousel],
   template: `
     <header class="public-intro">
       <div><h1>{{ category === 'services' ? 'Services' : 'Products' }}</h1>
@@ -52,6 +54,7 @@ export interface CatalogEntry { id: string; name: string; description: string; s
         </article>
       }
     </section>
+    <app-technical-quote-carousel [placement]="category" />
   `
 })
 export class Catalog {
