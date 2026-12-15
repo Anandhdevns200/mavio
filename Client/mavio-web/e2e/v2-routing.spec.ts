@@ -51,11 +51,12 @@ test('opens only the hovered desktop dropdown and keeps its links reachable', as
   await expect(allServices).toBeHidden();
   await allProducts.hover();
   await expect(allProducts).toBeVisible();
-  await page.getByRole('heading', { level: 1 }).hover();
+  await page.locator('.site-header').getByRole('link', { name: 'About Us', exact: true }).hover();
   await expect(allProducts).toBeHidden();
 
   await services.focus();
   await page.keyboard.press('Enter');
+  await expect(allServices).toBeVisible();
   await page.keyboard.press('Tab');
   await expect(allServices).toBeFocused();
   await page.keyboard.press('Escape');

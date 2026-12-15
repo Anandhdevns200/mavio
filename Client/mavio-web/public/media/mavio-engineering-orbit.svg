@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 390">
+  <defs>
+    <linearGradient id="edge" x2="1" y2="1">
+      <stop stop-color="#a5b4fc"/><stop offset="1" stop-color="#22d3ee"/>
+    </linearGradient>
+    <linearGradient id="top" x2="1" y2="1">
+      <stop stop-color="#3d5290"/><stop offset="1" stop-color="#123b58"/>
+    </linearGradient>
+    <radialGradient id="glow">
+      <stop stop-color="#3458a0" stop-opacity=".65"/><stop offset="1" stop-color="#0a1728" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="480" height="390" fill="url(#glow)"/>
+  <g fill="none" stroke="#7494c4" opacity=".48">
+    <ellipse cx="240" cy="197" rx="207" ry="103" transform="rotate(-24 240 197)"/>
+    <ellipse cx="240" cy="197" rx="207" ry="103" transform="rotate(24 240 197)"/>
+    <circle cx="240" cy="197" r="151" stroke-dasharray="2 9"/>
+    <path d="M38 197h404M240 20v350" stroke-dasharray="3 8"/>
+  </g>
+  <g stroke="url(#edge)" stroke-width="1.5" stroke-linejoin="round">
+    <path d="m240 117 122 65-122 66-122-66Z" fill="#111f3e"/>
+    <path d="m118 182 122 66 122-66v26l-122 66-122-66Z" fill="#142743"/>
+    <path d="m240 79 105 56-105 57-105-57Z" fill="url(#top)"/>
+    <path d="m135 135 105 57 105-57v22l-105 57-105-57Z" fill="#182e52"/>
+    <path d="m240 49 52 28-52 28-52-28Z" fill="#96eafa"/>
+    <path d="m188 77 52 28 52-28v28l-52 28-52-28Z" fill="#226481"/>
+    <path d="M240 105v28m0 59v22m0 34v26" fill="none"/>
+  </g>
+  <g fill="#8ff1ed">
+    <circle cx="80" cy="130" r="4"/><circle cx="400" cy="130" r="4"/>
+    <circle cx="78" cy="268" r="3"/><circle cx="404" cy="266" r="3"/>
+  </g>
+  <g fill="#bfd3fa" font-family="monospace" font-size="12">
+    <text x="47" y="115">API</text><text x="397" y="115">DATA</text>
+    <text x="41" y="290">CLOUD</text><text x="377" y="289">AUTOMATE</text>
+  </g>
+</svg>

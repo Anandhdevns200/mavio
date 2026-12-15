@@ -8,14 +8,14 @@ import { industries, processSteps } from './solutions-data';
     <section class="hero">
       <div class="hero-copy">
         <p class="eyebrow">Engineering Possibilities</p>
-        <h1>Transforming ideas into <em>powerful digital experiences.</em></h1>
+        <h1>Engineering the future. <em>Transforming possibilities.</em></h1>
         <p>MAVIO Infotech builds scalable software and intelligent automation for growing businesses.</p>
         <div class="hero-actions">
           <a class="button" routerLink="/services">Explore Our Solutions</a>
           <a class="button button-outline" routerLink="/quotation">Discuss Your Project</a>
         </div>
       </div>
-      <div class="hero-art"><img class="hero-image" src="/media/mavio-architecture.svg" width="480" height="390" alt="Interconnected application, data, API and cloud layers" fetchpriority="high"></div>
+      <div class="hero-art"><img class="hero-image" src="/media/mavio-engineering-orbit.svg" width="480" height="390" alt="Interconnected application, data, API and cloud layers" fetchpriority="high"></div>
     </section>
     <section class="stack-strip" aria-label="Technology stack">
       <span>Our technology stack</span><strong>Angular</strong><strong>ASP.NET Core</strong><strong>PostgreSQL</strong><strong>Docker</strong>
