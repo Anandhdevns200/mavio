@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 
-for (const [id, name] of [['flow', 'MAVIO Flow'], ['connect', 'MAVIO Connect']]) {
+for (const [id, name] of [['inventory', 'MAVIO Inventory'], ['flow', 'MAVIO Flow'], ['connect', 'MAVIO Connect']]) {
   test('shows verified demo and product screenshots for ' + name, async ({ page }) => {
     await page.goto('/products/' + id);
     await expect(page.getByRole('heading', { name, exact: true })).toBeVisible();
@@ -16,9 +16,3 @@ for (const [id, name] of [['flow', 'MAVIO Flow'], ['connect', 'MAVIO Connect']])
     await expect(page.getByLabel('Required service')).toHaveValue(name);
   });
 }
-
-test('keeps Inventory as a concept until its deployment is verified', async ({ page }) => {
-  await page.goto('/products/inventory');
-  await expect(page.getByRole('heading', { name: 'MAVIO Inventory' })).toBeVisible();
-  await expect(page.getByRole('link', { name: 'Launch Live Demo' })).toHaveCount(0);
-});

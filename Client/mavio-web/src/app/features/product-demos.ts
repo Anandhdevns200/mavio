@@ -11,6 +11,17 @@ interface ProductDemo {
 }
 
 export const productDemos: Readonly<Partial<Record<string, ProductDemo>>> = {
+  inventory: {
+    name: 'MAVIO Inventory',
+    tagline: 'Know what’s in stock.',
+    intro: 'Manage items, stock movements, and warehouse balances in a private demo workspace with fictional data.',
+    features: ['Item and warehouse directories', 'Purchase and sales orders', 'Stock receipts, issues, and transfers', 'Reorder alerts, audit history, and CSV exports'],
+    benefits: ['See current quantities and reorder needs across warehouses.', 'Trace each change to stock through the movement history.'],
+    url: 'https://mavio-inventory-66og.onrender.com',
+    dashboard: '/media/products/inventory-dashboard.png',
+    feature: '/media/products/inventory-items.png',
+    featureAlt: 'MAVIO Inventory item directory with SKU, stock, and reorder columns'
+  },
   "flow": {
     "name": "MAVIO Flow",
     "tagline": "Simplify processes. Accelerate decisions.",
